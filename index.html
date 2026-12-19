@@ -78,7 +78,53 @@
   a.note.green .tag{background:var(--green-soft);color:var(--green);}
   a.note.purple .tag{background:#f1ecff;color:var(--purple);}
 
+  /* 类型筛选条 */
+  .filter{
+    display:flex;
+    gap:8px;
+    margin-top:20px;
+    flex-wrap:wrap;
+  }
+  .filter button{
+    font:inherit;
+    font-size:14px;
+    cursor:pointer;
+    background:#fff;
+    color:var(--sub);
+    border:1px solid var(--line);
+    border-radius:99px;
+    padding:4px 16px;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .filter button:hover{border-color:var(--blue);color:var(--blue);}
+  .filter button.active{background:var(--blue);border-color:var(--blue);color:#fff;}
+
+  /* 笔记 / 题解 双板块 */
+  .sec{margin-top:26px;}
+  .sec[hidden]{display:none;}
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    padding-bottom:8px;
+    border-bottom:2px solid var(--line);
+  }
+  .sec-head h2{margin:0;font-size:20px;letter-spacing:.5px;}
+  .sec-count{
+    font-size:13px;
+    color:var(--sub);
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:99px;
+    padding:0 10px;
+  }
+  .sec .grid{margin-top:16px;}
+
   footer{margin-top:34px;color:var(--sub);font-size:13px;text-align:center;}
+  @media print{
+    .filter{display:none;}
+    .sec[hidden]{display:block;}
+  }
 </style>
 </head>
 <body>
@@ -86,60 +132,96 @@
 
   <header class="hero">
     <h1>高中知识库</h1>
-    <p>个人笔记 · 远程阅读入口 · 新增笔记须登记到本页</p>
+    <p>笔记与题解 · 远程阅读入口 · 新增内容须登记到本页</p>
   </header>
 
+  <!-- 类型筛选：全部 / 笔记 / 题解（无 JS 时全部显示） -->
+  <nav class="filter" aria-label="内容类型筛选">
+    <button type="button" class="active" data-filter="all">全部</button>
+    <button type="button" data-filter="note">笔记</button>
+    <button type="button" data-filter="solution">题解</button>
+  </nav>
+
   <!-- 笔记索引：新增笔记时在此添加一张卡片 -->
-  <div class="grid">
-    <a class="note green" href="./化学工艺流程笔记.html">
-      <h2>化学工艺流程笔记</h2>
-      <p>化工工艺流程专题：原料预处理、反应条件控制、分离提纯与尾气处理的答题框架。</p>
-      <span class="tag">化学</span>
-    </a>
-    <a class="note green" href="./化工流程题一图通笔记.html">
-      <h2>化工流程题 · 一图通笔记</h2>
-      <p>化工流程题速解套路：读图三条线、预处理与浸出率曲线、调 pH 除杂、四步配平、分离提纯与计算。</p>
-      <span class="tag">化学</span>
-    </a>
-    <a class="note green" href="./SnS沉淀-pX-pH图像-2026-12-05.html">
-      <h2>SnS 沉淀体系的 pX–pH 图像</h2>
-      <p>选择题精讲：把 pX、pH 写成线性函数，读图算 K<sub>sp</sub>，再逐项判断。</p>
-      <span class="tag">化学</span>
-    </a>
-    <a class="note" href="./导数综合-2026-12-05.html">
-      <h2>导数综合 · 第 17–18 题</h2>
-      <p>导数综合题解析：求导定号、分离参数、极值点偏移，以及切线、极值点唯一性与存在性。</p>
-      <span class="tag">数学</span>
-    </a>
-    <a class="note" href="./轨迹与切线判定-2026-12-19.html">
-      <h2>轨迹与切线判定 · 例 2</h2>
-      <p>圆锥曲线轨迹与切线：数量积化简求轨迹、弦长公式算两条弦、判别式 Δ = 0 判相切。</p>
-      <span class="tag">数学</span>
-    </a>
-    <a class="note" href="./双曲线切点弦-2026-12-05.html">
-      <h2>双曲线切点弦与定值 · 第 18 题</h2>
-      <p>双曲线切点弦与定值：离心率定 a、b，相切条件联立，含代数与几何（准圆）两种解法。</p>
-      <span class="tag">数学</span>
-    </a>
-    <a class="note" href="./直线的参数方程-2026-12-19.html">
-      <h2>直线的参数方程 · 直观理解</h2>
-      <p>从“走”的想法理解直线参数方程：t 的几何意义、标准参数方程与韦达定理配合。</p>
-      <span class="tag">数学</span>
-    </a>
-    <a class="note purple" href="./思辨性训练笔记-系统版.html">
-      <h2>议论文思辨性训练 · 系统版</h2>
-      <p>思辨性写作系统笔记：概念辨析、论证结构、常见逻辑谬误与评分量规。</p>
-      <span class="tag">语文</span>
-    </a>
-    <a class="note" href="./高中生物知识点·2026版·人教版.html">
-      <h2>高中生物全册知识点 · 2026版</h2>
-      <p>人教版生物全册知识点梳理：必修到选择性必修的系统化记忆清单。</p>
-      <span class="tag">生物</span>
-    </a>
-  </div>
+  <section class="sec" data-type="note">
+    <div class="sec-head">
+      <h2>笔记</h2>
+      <span class="sec-count">5 篇</span>
+    </div>
+    <div class="grid">
+      <a class="note green" href="./化学工艺流程笔记.html">
+        <h2>化学工艺流程笔记</h2>
+        <p>化工工艺流程专题：原料预处理、反应条件控制、分离提纯与尾气处理的答题框架。</p>
+        <span class="tag">化学</span>
+      </a>
+      <a class="note green" href="./化工流程题一图通笔记.html">
+        <h2>化工流程题 · 一图通笔记</h2>
+        <p>化工流程题速解套路：读图三条线、预处理与浸出率曲线、调 pH 除杂、四步配平、分离提纯与计算。</p>
+        <span class="tag">化学</span>
+      </a>
+      <a class="note" href="./直线的参数方程-2026-12-19.html">
+        <h2>直线的参数方程 · 直观理解</h2>
+        <p>从“走”的想法理解直线参数方程：t 的几何意义、标准参数方程与韦达定理配合。</p>
+        <span class="tag">数学</span>
+      </a>
+      <a class="note purple" href="./思辨性训练笔记-系统版.html">
+        <h2>议论文思辨性训练 · 系统版</h2>
+        <p>思辨性写作系统笔记：概念辨析、论证结构、常见逻辑谬误与评分量规。</p>
+        <span class="tag">语文</span>
+      </a>
+      <a class="note" href="./高中生物知识点·2026版·人教版.html">
+        <h2>高中生物全册知识点 · 2026版</h2>
+        <p>人教版生物全册知识点梳理：必修到选择性必修的系统化记忆清单。</p>
+        <span class="tag">生物</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 题解索引：新增题解时在此添加一张卡片 -->
+  <section class="sec" data-type="solution">
+    <div class="sec-head">
+      <h2>题解</h2>
+      <span class="sec-count">4 篇</span>
+    </div>
+    <div class="grid">
+      <a class="note green" href="./SnS沉淀-pX-pH图像-2026-12-05.html">
+        <h2>SnS 沉淀体系的 pX–pH 图像</h2>
+        <p>选择题精讲：把 pX、pH 写成线性函数，读图算 K<sub>sp</sub>，再逐项判断。</p>
+        <span class="tag">化学</span>
+      </a>
+      <a class="note" href="./导数综合-2026-12-05.html">
+        <h2>导数综合 · 第 17–18 题</h2>
+        <p>导数综合题解析：求导定号、分离参数、极值点偏移，以及切线、极值点唯一性与存在性。</p>
+        <span class="tag">数学</span>
+      </a>
+      <a class="note" href="./轨迹与切线判定-2026-12-19.html">
+        <h2>轨迹与切线判定 · 例 2</h2>
+        <p>圆锥曲线轨迹与切线：数量积化简求轨迹、弦长公式算两条弦、判别式 Δ = 0 判相切。</p>
+        <span class="tag">数学</span>
+      </a>
+      <a class="note" href="./双曲线切点弦-2026-12-05.html">
+        <h2>双曲线切点弦与定值 · 第 18 题</h2>
+        <p>双曲线切点弦与定值：离心率定 a、b，相切条件联立，含代数与几何（准圆）两种解法。</p>
+        <span class="tag">数学</span>
+      </a>
+    </div>
+  </section>
 
   <footer>纯静态页面 · 内容与源码一致 · 由 GitHub Pages 托管</footer>
 
 </div>
+<script>
+(function(){
+  var btns=document.querySelectorAll('.filter button');
+  var secs=document.querySelectorAll('.sec');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.getAttribute('data-filter');
+      btns.forEach(function(x){x.classList.toggle('active',x===b);});
+      secs.forEach(function(s){s.hidden=(f!=='all'&&s.getAttribute('data-type')!==f);});
+    });
+  });
+})();
+</script>
 </body>
 </html>
