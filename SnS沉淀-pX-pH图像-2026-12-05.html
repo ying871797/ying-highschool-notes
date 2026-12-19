@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SnS 沉淀体系的 pX–pH 图像 · 化学</title>
+<style>
+:root{--ink:#22262b;--sub:#5c6570;--line:#e3e0d8;--bg:#fbfaf6;--acc:#2f7d5e;--soft:#e9f4ee;--fbg:#f3f1e9;--warn:#c2703a;--warnbg:#fbeee4;--blue:#4067c4;--bsoft:#eaf0fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 "Noto Serif SC","Songti SC",SimSun,Georgia,"Microsoft YaHei",serif}
+sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline}
+sup{top:-.42em}
+sub{bottom:-.2em}
+html{scroll-behavior:smooth}
+a{color:var(--acc)}
+.w{max-width:880px;margin:0 auto;padding:20px 18px 56px;counter-reset:sec}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--acc);padding-bottom:8px}
+.bar h1{margin:0;font-size:22px;flex:1;line-height:1.4}
+.tag{font-size:12px;background:var(--soft);color:var(--acc);border-radius:99px;padding:1px 10px;font-family:system-ui,sans-serif}
+.toc{position:sticky;top:0;z-index:9;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:4px 0;background:var(--bg)}
+.toc:empty{display:none}
+.toc a{flex:none;font-size:13px;color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:#fff}
+.toc a:hover{color:var(--acc);border-color:var(--acc)}
+.ans{display:flex;gap:14px;align-items:center;background:var(--soft);border-left:5px solid var(--acc);border-radius:9px;padding:12px 16px;margin:14px 0}
+.ans b{font-size:22px;color:var(--acc)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;counter-increment:sec}
+.card h2{margin:0 0 10px;font-size:18px;color:var(--acc)}
+.card h2::before{content:counter(sec) ". ";opacity:.55;font-family:Georgia,serif}
+.card{scroll-margin-top:56px}
+.f{background:var(--fbg);border-radius:8px;padding:12px 14px;margin:10px 0;text-align:center;font-family:"Cambria Math",Cambria,"Times New Roman",Georgia,serif;font-size:18.5px;line-height:1.9;overflow-x:auto}
+.f .frac{font-size:.92em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.88em;line-height:1.1;margin:0 .2em}
+.frac>span:first-child{border-bottom:1.3px solid currentColor;padding:0 .25em .04em}
+.frac>span+span{padding:.04em .25em 0}
+math{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:1.05em}
+math[display=block]{display:block;margin:10px auto;overflow-x:auto}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sub{color:var(--sub);font-size:13.5px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--fbg)}
+.note,.warn,.tip{border-left:4px solid var(--acc);background:var(--soft);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:15px}
+.warn{border-color:var(--warn);background:var(--warnbg)}
+.tip{border-color:var(--blue);background:var(--bsoft)}
+details{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;color:var(--acc)}
+.ok{color:#1d7a4f;font-weight:700}.no{color:#b4453c;font-weight:700}
+.steps{margin:8px 0;padding-left:1.2em}
+.steps li{margin:6px 0}
+.mist{list-style:none;padding:0;margin:8px 0;counter-reset:mk}
+.mist li{position:relative;padding:7px 0 7px 34px;border-bottom:1px dashed #e6e2d8}
+.mist li:last-child{border-bottom:0}
+.mist li::before{counter-increment:mk;content:counter(mk);position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:50%;background:var(--warnbg);color:var(--warn);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif}
+.opts{list-style:none;padding:0;margin:8px 0}
+.opts li{padding:7px 0;border-bottom:1px dashed #e6e2d8}
+.opts li:last-child{border-bottom:0}
+.opts b{display:inline-block;min-width:2.8em;padding-right:.2em}
+.mem{background:linear-gradient(135deg,#2f4f43,#3d6b58);color:#fff;border-radius:10px;padding:14px 18px;margin:14px 0;font-size:15px}
+.mem b{color:#ffe9a8}
+.demo{background:#fcfbf7;border:1px dashed var(--line);border-radius:9px;padding:10px 14px;margin:10px 0}
+.ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.ctrl input[type=range]{flex:1;min-width:140px;accent-color:var(--acc)}
+.ctrl output{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:15px}
+figure{margin:14px 0;text-align:center}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+footer{margin-top:24px;text-align:center;font-size:12.5px;color:#9a9587}
+@media(min-width:1240px){
+.toc{position:fixed;left:calc(50% - 610px);top:96px;width:150px;display:block;background:none;padding:0;overflow:auto;max-height:80vh}
+.toc a{display:block;border:0;border-left:2px solid var(--line);border-radius:0;background:none;padding:4px 10px;margin:2px 0;white-space:normal}
+.toc a:hover{border-left-color:var(--acc)}
+.card{scroll-margin-top:14px}
+}
+@media(max-width:640px){.g2{grid-template-columns:1fr}body{font-size:16px}.w{padding:16px 14px 48px}.card{padding:14px 15px}}
+@media print{body{background:#fff}.card{break-inside:avoid}.w{max-width:none;padding:0}.ctrl,.toc{display:none}.mem{-webkit-print-color-adjust:exact;print-color-adjust:exact}footer{display:none}}
+</style>
+</head>
+<body>
+<div class="w">
+
+  <div class="bar"><h1>SnS 沉淀体系的 pX–pH 图像</h1><span class="tag">化学</span></div>
+
+  <nav class="toc"></nav>
+
+  <section class="card">
+    <h2>题干</h2>
+    <p>室温下，向含有 SnSO<sub>4</sub> 的酸性溶液中通入 H<sub>2</sub>S 生成 SnS 沉淀。若始终保持 <i>c</i>(H<sub>2</sub>S) = 0.1 mol·L<sup>−1</sup>，体系中 pX（pX = −lg X）与 pH 的关系如图，X 分别为 <i>c</i>(HS<sup>−</sup>)/<i>c</i>(H<sub>2</sub>S)、<i>c</i>(S<sup>2−</sup>)/<i>c</i>(HS<sup>−</sup>)、<i>c</i>(Sn<sup>2+</sup>)。下列说法正确的是（　）</p>
+    <table>
+      <tbody>
+        <tr><td>A</td><td>线②表示 p[<i>c</i>(S<sup>2−</sup>)/<i>c</i>(HS<sup>−</sup>)] 随 pH 的变化</td></tr>
+        <tr><td>B</td><td>氢硫酸的一级电离常数 <i>K</i><sub>a1</sub> 的数量级为 10<sup>−13</sup></td></tr>
+        <tr><td>C</td><td>SnS 的 <i>K</i><sub>sp</sub> = 10<sup>−25</sup></td></tr>
+        <tr><td>D</td><td>D 点溶液中的 <i>c</i>(HS<sup>−</sup>) = 10<sup>−5.2</sup></td></tr>
+      </tbody>
+    </table>
+    <p class="sub">图中定值：A(5, 14.6)、B(5, 7.2)、C(5, 2.2)。</p>
+  </section>
+
+  <div class="ans"><b>C</b><div><b>正确答案 C</b>　<i>K</i><sub>sp</sub>(SnS) = 10<sup>−25</sup></div></div>
+
+  <section class="card">
+    <h2>破题：三个量都是 pH 的线性函数</h2>
+    <table>
+      <thead><tr><th>X</th><th>表达式</th><th>pX</th><th>斜率</th></tr></thead>
+      <tbody>
+        <tr><td><span class="frac"><span><i>c</i>(HS<sup>−</sup>)</span><span><i>c</i>(H<sub>2</sub>S)</span></span></td><td><span class="frac"><span><i>K</i><sub>a1</sub></span><span><i>c</i>(H<sup>+</sup>)</span></span></td><td>p<i>K</i><sub>a1</sub> − pH</td><td>−1</td></tr>
+        <tr><td><span class="frac"><span><i>c</i>(S<sup>2−</sup>)</span><span><i>c</i>(HS<sup>−</sup>)</span></span></td><td><span class="frac"><span><i>K</i><sub>a2</sub></span><span><i>c</i>(H<sup>+</sup>)</span></span></td><td>p<i>K</i><sub>a2</sub> − pH</td><td>−1</td></tr>
+        <tr><td><i>c</i>(Sn<sup>2+</sup>)</td><td><span class="frac"><span><i>K</i><sub>sp</sub>·<i>c</i><sup>2</sup>(H<sup>+</sup>)</span><span><i>K</i><sub>a1</sub><i>K</i><sub>a2</sub>·<i>c</i>(H<sub>2</sub>S)</span></span></td><td>常数 + 2pH</td><td>+2</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><i>c</i>(Sn<sup>2+</sup>) 来自 <i>K</i><sub>sp</sub>/<i>c</i>(S<sup>2−</sup>)，而 <i>c</i>(S<sup>2−</sup>) ∝ 1/<i>c</i><sup>2</sup>(H<sup>+</sup>)，所以斜率是 2。</div>
+    <div class="tip"><b>速判：</b>H<sub>2</sub>S 的 <i>K</i><sub>a1</sub> ≫ <i>K</i><sub>a2</sub>，同一 pH 下 pX<sub>1</sub> &lt; pX<sub>2</sub>，所以两条上升线中<b>低的是 pX<sub>1</sub>（线②）</b>、高的是 pX<sub>2</sub>（线①）。这一步不用算数。</div>
+  </section>
+
+  <section class="card">
+    <h2>图像与对应关系</h2>
+    <figure>
+      <svg viewBox="0 0 640 360" role="img" aria-label="pX 随 pH 变化的三条直线">
+        <g stroke="#3a3f45" stroke-width="1.5">
+          <line x1="58" y1="300" x2="586" y2="300"/>
+          <line x1="58" y1="300" x2="58" y2="18"/>
+        </g>
+        <g font-family="Georgia,serif" font-size="12" fill="#5c6570" text-anchor="middle">
+          <text x="58" y="318">5</text><text x="159.6" y="318">4</text><text x="261.2" y="318">3</text>
+          <text x="362.8" y="318">2</text><text x="464.4" y="318">1</text><text x="566" y="318">0</text>
+          <text x="602" y="322" font-size="13" fill="#3a3f45">pH</text>
+        </g>
+        <g font-family="Georgia,serif" font-size="11.5" fill="#5c6570" text-anchor="end">
+          <text x="50" y="304">0</text><text x="50" y="266">2</text><text x="50" y="229">4</text>
+          <text x="50" y="191">6</text><text x="50" y="154">8</text><text x="50" y="116">10</text>
+          <text x="50" y="78">12</text><text x="50" y="41">14</text>
+        </g>
+        <text x="18" y="160" font-family="Georgia,serif" font-size="13" fill="#3a3f45" transform="rotate(-90 18 160)" text-anchor="middle">pX</text>
+
+        <line id="cur" x1="362.8" y1="300" x2="362.8" y2="24" stroke="#9aa0a8" stroke-width="1.2" stroke-dasharray="5 5"/>
+        <text id="curlab" x="362.8" y="336" font-family="Georgia,serif" font-size="11" fill="#6b7280" text-anchor="middle">pH = 2</text>
+
+        <line x1="58" y1="164.6" x2="566" y2="70.6" stroke="#4067c4" stroke-width="2.4"/>
+        <line x1="58" y1="258.6" x2="566" y2="164.6" stroke="#2f7d5e" stroke-width="2.4"/>
+        <line x1="58" y1="25.5" x2="566" y2="213.5" stroke="#c2703a" stroke-width="2.4"/>
+
+        <g font-family="Georgia,serif" font-size="16" font-weight="bold">
+          <text x="552" y="64" fill="#4067c4">①</text>
+          <text x="552" y="158" fill="#2f7d5e">②</text>
+          <text x="552" y="208" fill="#c2703a">③</text>
+        </g>
+
+        <g fill="#3a3f45">
+          <circle cx="58" cy="25.5" r="3.6"/><circle cx="58" cy="164.6" r="3.6"/><circle cx="58" cy="258.6" r="3.6"/>
+          <circle id="p1" cx="362.8" cy="108.2" r="4" fill="#4067c4"/>
+          <circle id="p2" cx="362.8" cy="202.2" r="4" fill="#2f7d5e"/>
+          <circle id="p3" cx="362.8" cy="138.3" r="4" fill="#c2703a"/>
+        </g>
+        <g font-family="Georgia,serif" font-size="11.5" fill="#3a3f45">
+          <text x="70" y="22">A(5,14.6)</text>
+          <text x="70" y="161">B(5,7.2)</text>
+          <text x="70" y="255">C(5,2.2)</text>
+          <text x="374" y="134" font-weight="bold">D</text>
+          <text x="374" y="198" font-weight="bold">E</text>
+        </g>
+
+        <g font-family="Georgia,serif" font-size="12">
+          <text x="58" y="352" fill="#4067c4">① c(S²⁻)/c(HS⁻)</text>
+          <text x="240" y="352" fill="#2f7d5e">② c(HS⁻)/c(H₂S)</text>
+          <text x="420" y="352" fill="#c2703a">③ c(Sn²⁺)</text>
+        </g>
+      </svg>
+      <figcaption>横轴 pH 向右递减。两条上升线斜率 −1，下降线斜率 +2。</figcaption>
+    </figure>
+
+    <div class="demo">
+      <div class="ctrl">
+        <label for="ph">拖动 pH</label>
+        <input id="ph" type="range" min="0" max="5" step="0.1" value="2">
+        <output id="out">pH 2.0 · pX₁ 5.2 · pX₂ 10.2 · pSn 8.6</output>
+      </div>
+    </div>
+
+    <p>三条线的对应关系：</p>
+    <ul>
+      <li><b>线②</b>（截距小）= pX<sub>1</sub> = <span class="frac"><span><i>c</i>(HS<sup>−</sup>)</span><span><i>c</i>(H<sub>2</sub>S)</span></span></li>
+      <li><b>线①</b>（截距大）= pX<sub>2</sub> = <span class="frac"><span><i>c</i>(S<sup>2−</sup>)</span><span><i>c</i>(HS<sup>−</sup>)</span></span></li>
+      <li><b>线③</b>（下降）= p[<i>c</i>(Sn<sup>2+</sup>)]</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>算三个常数</h2>
+    <ol class="steps">
+      <li>pH = 5 时 pX<sub>1</sub> = 2.2，得 <b>p<i>K</i><sub>a1</sub> = 7.2</b>，<i>K</i><sub>a1</sub> ≈ 6.3×10<sup>−8</sup></li>
+      <li>pH = 5 时 pX<sub>2</sub> = 7.2，得 <b>p<i>K</i><sub>a2</sub> = 12.2</b>，<i>K</i><sub>a2</sub> ≈ 6.3×10<sup>−13</sup></li>
+      <li>A 点 pH = 5、pSn = 14.6：<i>c</i>(Sn<sup>2+</sup>) = 10<sup>−14.6</sup>，<i>c</i>(S<sup>2−</sup>) = 10<sup>−10.4</sup>，故 <i>K</i><sub>sp</sub> = 10<sup>−25</sup></li>
+    </ol>
+    <div class="tip"><b>自检：</b>pH = 2 时 <i>c</i>(S<sup>2−</sup>) = 10<sup>−16.4</sup>，得 <i>c</i>(Sn<sup>2+</sup>) = 10<sup>−8.6</sup>，正好是 D 点，数据自洽。</div>
+  </section>
+
+  <section class="card">
+    <h2>逐项判断</h2>
+    <ul class="opts">
+      <li><b class="no">A ✗</b>线②是 <i>c</i>(HS<sup>−</sup>)/<i>c</i>(H<sub>2</sub>S)；表示 pX<sub>2</sub> 的是线①。</li>
+      <li><b class="no">B ✗</b><i>K</i><sub>a1</sub> = 10<sup>−7.2</sup>，数量级 10<sup>−8</sup>；10<sup>−13</sup> 是 <i>K</i><sub>a2</sub>。</li>
+      <li><b class="ok">C ✓</b><i>K</i><sub>sp</sub> = 10<sup>−14.6</sup> × 10<sup>−10.4</sup> = 10<sup>−25</sup>。</li>
+      <li><b class="no">D ✗</b>D 点 <i>c</i>(HS<sup>−</sup>) = 0.1×10<sup>−5.2</sup> = 10<sup>−6.2</sup>；10<sup>−5.2</sup> 是比值。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>易错点</h2>
+    <ol class="mist">
+      <li>横轴反向（pH 5→0），斜率符号容易看反，先写方程再看图。</li>
+      <li>两条上升线斜率都是 −1，只能靠截距大小区分 ① 和 ②。</li>
+      <li>pX 是比值，还原浓度时要乘 <i>c</i>(H<sub>2</sub>S) = 0.1，这是 D 项的陷阱。</li>
+      <li><i>c</i>(Sn<sup>2+</sup>) 的斜率是 2，因为 <i>c</i>(S<sup>2−</sup>) ∝ 1/<i>c</i><sup>2</sup>(H<sup>+</sup>)。</li>
+    </ol>
+    <div class="mem"><b>一句话记忆：</b>酸式比斜率 −1，谁小谁是第一步；金属离子斜率 +2；<i>K</i><sub>sp</sub> 用任意一点「<i>c</i>(Sn<sup>2+</sup>)×<i>c</i>(S<sup>2−</sup>)」验证。</div>
+  </section>
+
+  <footer>个人学习笔记 · 纯静态页面 · 离线可读</footer>
+</div>
+<script>
+(function(){
+  var nav=document.querySelector('.toc'),n=0;if(!nav)return;
+  document.querySelectorAll('.card').forEach(function(c){
+    var h=c.querySelector('h2');if(!h)return;
+    var id='s'+(++n);c.id=id;
+    var a=document.createElement('a');
+    a.href='#'+id;a.textContent=h.textContent;
+    nav.appendChild(a);
+  });
+})();
+</script>
+<script>
+(function(){
+  var s=document.getElementById('ph'),c=document.getElementById('cur'),l=document.getElementById('curlab'),
+      p1=document.getElementById('p1'),p2=document.getElementById('p2'),p3=document.getElementById('p3'),o=document.getElementById('out');
+  function x(p){return 58+(5-p)/5*508}
+  function y(v){return 300-v/15*282}
+  function up(){
+    var p=+s.value,v1=7.2-p,v2=12.2-p,v3=4.6+2*p;
+    c.setAttribute('x1',x(p));c.setAttribute('x2',x(p));
+    l.setAttribute('x',x(p));l.textContent='pH '+p.toFixed(1);
+    p1.setAttribute('cx',x(p));p1.setAttribute('cy',y(v2));
+    p2.setAttribute('cx',x(p));p2.setAttribute('cy',y(v1));
+    p3.setAttribute('cx',x(p));p3.setAttribute('cy',y(v3));
+    o.textContent='pH '+p.toFixed(1)+' · pX₁ '+v1.toFixed(1)+' · pX₂ '+v2.toFixed(1)+' · pSn '+v3.toFixed(1);
+  }
+  s.addEventListener('input',up);up();
+})();
+</script>
+</body>
+</html>

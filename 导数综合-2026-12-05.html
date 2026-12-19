@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>导数综合 · 第 17–18 题 · 数学</title>
+<style>
+:root{--ink:#22262b;--sub:#5c6570;--line:#e3e0d8;--bg:#fbfaf6;--acc:#4067c4;--soft:#eaf0fb;--fbg:#f7f4ea;--warn:#c2703a;--warnbg:#fbeee4;--blue:#4067c4;--bsoft:#eaf0fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline}
+sup{top:-.42em}
+sub{bottom:-.2em}
+html{scroll-behavior:smooth}
+a{color:var(--acc)}
+.w{max-width:780px;margin:0 auto;padding:22px 20px 56px;counter-reset:sec}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--acc);padding-bottom:8px}
+.bar h1{margin:0;font-size:22px;flex:1;line-height:1.45;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;font-weight:700}
+.tag{font-size:12px;background:var(--soft);color:var(--acc);border-radius:99px;padding:1px 10px;font-family:system-ui,sans-serif}
+.toc{position:sticky;top:0;z-index:9;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:4px 0;background:var(--bg)}
+.toc:empty{display:none}
+.toc a{flex:none;font-size:13px;color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:#fff}
+.toc a:hover{color:var(--acc);border-color:var(--acc)}
+.ans{display:flex;gap:14px;align-items:center;background:var(--soft);border-left:5px solid var(--acc);border-radius:6px;padding:12px 16px;margin:14px 0}
+.ans b{font-size:21px;color:var(--acc)}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:14px 0;counter-increment:sec}
+.card h2{margin:0 0 10px;font-size:17.5px;color:var(--acc);font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;font-weight:700}
+.card h2::before{content:counter(sec) ". ";opacity:.55;font-family:Georgia,serif}
+.card{scroll-margin-top:56px}
+.f{background:var(--fbg);border-left:3px solid #ddd5c2;border-radius:0 6px 6px 0;padding:10px 14px;margin:10px 0;text-align:center;font-family:"Cambria Math",Cambria,"Times New Roman",Georgia,serif;font-size:17.5px;line-height:1.85;overflow-x:auto}
+.f .frac{font-size:.92em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.88em;line-height:1.1;margin:0 .2em}
+.frac>span:first-child{border-bottom:1.3px solid currentColor;padding:0 .25em .04em}
+.frac>span+span{padding:.04em .25em 0}
+math{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:1.05em}
+math[display=block]{display:block;margin:10px auto;overflow-x:auto}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sub{color:var(--sub);font-size:13.5px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--fbg)}
+.note,.warn,.tip{border-left:4px solid var(--acc);background:var(--soft);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:15px}
+.warn{border-color:var(--warn);background:var(--warnbg)}
+.tip{border-color:var(--blue);background:var(--bsoft)}
+details{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;color:var(--acc)}
+.ok{color:#1d7a4f;font-weight:700}.no{color:#b4453c;font-weight:700}
+.steps{margin:8px 0;padding-left:1.2em}
+.steps li{margin:6px 0}
+.mist{list-style:none;padding:0;margin:8px 0;counter-reset:mk}
+.mist li{position:relative;padding:7px 0 7px 34px;border-bottom:1px dashed #ece8de}
+.mist li:last-child{border-bottom:0}
+.mist li::before{counter-increment:mk;content:counter(mk);position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:50%;background:var(--warnbg);color:var(--warn);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif}
+.opts{list-style:none;padding:0;margin:8px 0}
+.opts li{padding:7px 0;border-bottom:1px dashed #ece8de}
+.opts li:last-child{border-bottom:0}
+.opts b{display:inline-block;min-width:2.8em;padding-right:.2em}
+.mem{background:var(--soft);border-left:4px solid var(--acc);border-radius:6px;color:var(--ink);padding:12px 16px;margin:14px 0;font-size:15px}
+.mem b{color:var(--acc)}
+.demo{background:#fcfbf7;border:1px dashed var(--line);border-radius:9px;padding:10px 14px;margin:10px 0}
+.ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.ctrl input[type=range]{flex:1;min-width:140px;accent-color:var(--acc)}
+.ctrl output{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:15px}
+figure{margin:14px 0;text-align:center}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+footer{margin-top:24px;text-align:center;font-size:12.5px;color:#9a9587}
+@media(min-width:1240px){
+.toc{position:fixed;left:calc(50% - 610px);top:96px;width:150px;display:block;background:none;padding:0;overflow:auto;max-height:80vh}
+.toc a{display:block;border:0;border-left:2px solid var(--line);border-radius:0;background:none;padding:4px 10px;margin:2px 0;white-space:normal}
+.toc a:hover{border-left-color:var(--acc)}
+.card{scroll-margin-top:14px}
+}
+@media(max-width:640px){.g2{grid-template-columns:1fr}body{font-size:16px}.w{padding:16px 14px 48px}.card{padding:14px 15px}}
+@media print{
+@page{margin:18mm}
+body{background:#fff;font-size:11.5pt}
+.card{break-inside:avoid;border-color:#ddd}
+.w{max-width:none;padding:0}
+.ctrl,.toc{display:none}
+.f{background:#fff;border-left:1px solid #ccc}
+.mem{background:#fff;border:1px solid #ccc;border-left:4px solid #4067c4;color:#000}
+footer{display:none}
+}
+
+</style>
+</head>
+<body>
+<div class="w">
+
+  <div class="bar"><h1>导数综合 · 第 17–18 题</h1><span class="tag">数学 · 导数</span></div>
+
+  <nav class="toc"></nav>
+
+  <section class="card">
+    <h2>题干</h2>
+    <p><b>17.</b> 已知函数 <i>f</i>(<i>x</i>) = <span class="frac"><span>ln <i>x</i></span><span><i>a</i><i>x</i></span></span>（<i>a</i> &gt; 0）。</p>
+    <p>（Ⅰ）求 <i>f</i>(<i>x</i>) 的单调区间；</p>
+    <p>（Ⅱ）若 <i>f</i>(<i>x</i>) ≤ <i>x</i> − 1/<i>a</i> 对 <i>x</i> ∈ (0, +∞) 恒成立，求 <i>a</i> 的取值范围；</p>
+    <p>（Ⅲ）若 <i>x</i><sub>2</sub> ln <i>x</i><sub>1</sub> + <i>x</i><sub>1</sub> ln <i>x</i><sub>2</sub> = 0（<i>x</i><sub>1</sub> ≠ <i>x</i><sub>2</sub>），证明：<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> &gt; 2。</p>
+    <p><b>18.</b> 已知 <i>a</i> &gt; 0，函数 <i>f</i>(<i>x</i>) = <i>a</i><i>x</i> − <i>x</i>e<sup><i>x</i></sup>。</p>
+    <p>（1）求曲线 <i>f</i>(<i>x</i>) 在点 (0, <i>f</i>(0)) 处的切线方程；</p>
+    <p>（2）证明函数 <i>f</i>(<i>x</i>) 存在唯一的极值点；</p>
+    <p>（3）若 ∃<i>a</i>，使得 <i>f</i>(<i>x</i>) ≤ <i>a</i> + <i>b</i> 对任意的 <i>x</i> ∈ R 恒成立，求实数 <i>b</i> 的取值范围。</p>
+  </section>
+
+  <div class="ans"><b>17</b><div>（Ⅰ）增区间 (0, e)，减区间 (e, +∞)；（Ⅱ）<i>a</i> ≥ 1；（Ⅲ）证明见第 4 节。</div></div>
+  <div class="ans"><b>18</b><div>（1）<i>y</i> = (<i>a</i> − 1)<i>x</i>；（2）唯一极大值点 <i>x</i><sub>0</sub> 满足 (<i>x</i><sub>0</sub> + 1)e<sup><i>x</i><sub>0</sub></sup> = <i>a</i>；（3）<i>b</i> ≥ −e。</div></div>
+
+  <section class="card">
+    <h2>17（Ⅰ）求导定号</h2>
+    <div class="f"><i>f</i>′(<i>x</i>) = <span class="frac"><span><i>a</i> − <i>a</i> ln <i>x</i></span><span><i>a</i><sup>2</sup><i>x</i><sup>2</sup></span></span> = <span class="frac"><span>1 − ln <i>x</i></span><span><i>a</i><i>x</i><sup>2</sup></span></span></div>
+    <p class="sub"><i>a</i> &gt; 0 ⇒ <i>a</i><i>x</i><sup>2</sup> &gt; 0；<i>f</i>′ 的符号由 1 − ln <i>x</i> 决定。</p>
+    <table>
+      <tbody>
+        <tr><th>区间</th><td>(0, e)</td><td>(e, +∞)</td></tr>
+        <tr><th><i>f</i>′(<i>x</i>)</th><td class="ok">+</td><td class="no">−</td></tr>
+        <tr><th><i>f</i>(<i>x</i>)</th><td>↗</td><td>↘</td></tr>
+      </tbody>
+    </table>
+    <p><i>f</i>′ &gt; 0 ⇔ 0 &lt; <i>x</i> &lt; e；<i>f</i>′ &lt; 0 ⇔ <i>x</i> &gt; e。</p>
+    <div class="f">∴ <i>f</i>(<i>x</i>) ↗ (0, e)，↘ (e, +∞)，极大值 <i>f</i>(e) = <span class="frac"><span>1</span><span><i>a</i>e</span></span></div>
+  </section>
+
+  <section class="card">
+    <h2>17（Ⅱ）分离参数，求最大值</h2>
+    <div class="f"><i>f</i>(<i>x</i>) ≤ <i>x</i> − 1/<i>a</i> ⇔ ln <i>x</i> ≤ <i>a</i><i>x</i><sup>2</sup> − <i>x</i></div>
+    <div class="f">⇔ <i>a</i> ≥ <span class="frac"><span><i>x</i> + ln <i>x</i></span><span><i>x</i><sup>2</sup></span></span></div>
+    <p class="sub"><i>x</i> &gt; 0，<i>a</i> &gt; 0 ⇒ <i>a</i><i>x</i> &gt; 0，同乘 <i>a</i><i>x</i> 不变号，可直接分离。</p>
+    <p>令 <i>g</i>(<i>x</i>) = <span class="frac"><span><i>x</i> + ln <i>x</i></span><span><i>x</i><sup>2</sup></span></span>，则</p>
+    <div class="f"><i>g</i>′(<i>x</i>) = <span class="frac"><span>1 − <i>x</i> − 2 ln <i>x</i></span><span><i>x</i><sup>3</sup></span></span></div>
+    <p>记 <i>h</i>(<i>x</i>) = 1 − <i>x</i> − 2 ln <i>x</i>：<i>h</i>′(<i>x</i>) = −1 − 2/<i>x</i> &lt; 0 ⇒ <i>h</i> ↘ (0, +∞)，又 <i>h</i>(1) = 0。</p>
+    <table>
+      <tbody>
+        <tr><th>区间</th><td>(0, 1)</td><td>(1, +∞)</td></tr>
+        <tr><th><i>g</i>′(<i>x</i>)</th><td class="ok">+</td><td class="no">−</td></tr>
+        <tr><th><i>g</i>(<i>x</i>)</th><td>↗</td><td>↘</td></tr>
+      </tbody>
+    </table>
+    <p><i>g</i>(<i>x</i>) ≤ <i>g</i>(1) = 1</p>
+    <div class="f">∴ <i>a</i> ≥ 1</div>
+    <div class="note"><b>充分性验证：</b><i>a</i> = 1 时需证 <i>x</i><sup>2</sup> − <i>x</i> − ln <i>x</i> ≥ 0。令 <i>k</i>(<i>x</i>) = <i>x</i><sup>2</sup> − <i>x</i> − ln <i>x</i>，<i>k</i>′(<i>x</i>) = <span class="frac"><span>(2<i>x</i> + 1)(<i>x</i> − 1)</span><span><i>x</i></span></span>：<i>k</i> ↘ (0, 1)，↗ (1, +∞) ⇒ <i>k</i>(<i>x</i>) ≥ <i>k</i>(1) = 0。</div>
+  </section>
+
+  <section class="card">
+    <h2>17（Ⅲ）极值点偏移：对称构造</h2>
+    <div class="f"><i>x</i><sub>2</sub> ln <i>x</i><sub>1</sub> + <i>x</i><sub>1</sub> ln <i>x</i><sub>2</sub> = 0 ⇔ <span class="frac"><span>ln <i>x</i><sub>1</sub></span><span><i>x</i><sub>1</sub></span></span> = −<span class="frac"><span>ln <i>x</i><sub>2</sub></span><span><i>x</i><sub>2</sub></span></span></div>
+    <p>令 <i>φ</i>(<i>x</i>) = <span class="frac"><span>ln <i>x</i></span><span><i>x</i></span></span>，条件化为 <i>φ</i>(<i>x</i><sub>1</sub>) = −<i>φ</i>(<i>x</i><sub>2</sub>)。</p>
+    <ol class="steps">
+      <li><b>定位：</b><i>φ</i>(<i>x</i>) = 0 ⇔ <i>x</i> = 1，<i>x</i><sub>1</sub> ≠ <i>x</i><sub>2</sub> ⇒ <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub> ≠ 1 且分居 1 两侧。不妨设 0 &lt; <i>x</i><sub>1</sub> &lt; 1 &lt; <i>x</i><sub>2</sub>。</li>
+      <li><b>构造：</b><i>F</i>(<i>x</i>) = <i>φ</i>(<i>x</i>) + <i>φ</i>(2 − <i>x</i>)，<i>x</i> ∈ (0, 1)，<i>F</i>(1) = 2<i>φ</i>(1) = 0。</li>
+      <li><b>判单调：</b><i>F</i>′(<i>x</i>) = <i>φ</i>′(<i>x</i>) − <i>φ</i>′(2 − <i>x</i>) = <i>ψ</i>(<i>x</i>) − <i>ψ</i>(2 − <i>x</i>)，其中 <i>ψ</i>(<i>t</i>) = <i>φ</i>′(<i>t</i>) = <span class="frac"><span>1 − ln <i>t</i></span><span><i>t</i><sup>2</sup></span></span>，<i>ψ</i>′(<i>t</i>) = <span class="frac"><span>2 ln <i>t</i> − 3</span><span><i>t</i><sup>3</sup></span></span>。<i>t</i> ∈ (0, 2) ⇒ ln <i>t</i> &lt; ln 2 &lt; 1.5 ⇒ <i>ψ</i>′(<i>t</i>) &lt; 0 ⇒ <i>ψ</i> ↘。</li>
+      <li><b>得不等式：</b>0 &lt; <i>x</i> &lt; 1 ⇒ <i>x</i> &lt; 2 − <i>x</i> ⇒ <i>ψ</i>(<i>x</i>) &gt; <i>ψ</i>(2 − <i>x</i>) ⇒ <i>F</i>′(<i>x</i>) &gt; 0 ⇒ <i>F</i> ↗ (0, 1)，又 <i>F</i>(1) = 0。
+        <div class="f">∴ <i>φ</i>(2 − <i>x</i><sub>1</sub>) &lt; −<i>φ</i>(<i>x</i><sub>1</sub>) = <i>φ</i>(<i>x</i><sub>2</sub>)</div>
+      </li>
+      <li><b>比较收尾：</b>2 − <i>x</i><sub>1</sub> ∈ (1, 2)。<i>x</i><sub>2</sub> ≥ e ⇒ <i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> &gt; <i>x</i><sub>2</sub> ≥ e &gt; 2；1 &lt; <i>x</i><sub>2</sub> &lt; e 时 <i>φ</i> ↗ (1, e)：<i>φ</i>(2 − <i>x</i><sub>1</sub>) &lt; <i>φ</i>(<i>x</i><sub>2</sub>) ⇒ 2 − <i>x</i><sub>1</sub> &lt; <i>x</i><sub>2</sub> ⇔ <i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> &gt; 2。</li>
+    </ol>
+    <div class="tip"><b>为什么能想到：</b><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> &gt; 2 ⇔ <i>x</i><sub>1</sub> &gt; 2 − <i>x</i><sub>2</sub>；把较小根与「较大根的对称点」放进同一单调区间比较，是对称构造的固定套路。</div>
+  </section>
+
+  <section class="card">
+    <h2>18（1）切线方程</h2>
+    <p><i>f</i>(0) = 0，<i>f</i>′(<i>x</i>) = <i>a</i> − (<i>x</i> + 1)e<sup><i>x</i></sup> ⇒ <i>f</i>′(0) = <i>a</i> − 1。</p>
+    <div class="f"><i>y</i> = (<i>a</i> − 1)<i>x</i></div>
+  </section>
+
+  <section class="card">
+    <h2>18（2）极值点唯一性</h2>
+    <div class="f"><i>f</i>′(<i>x</i>) = 0 ⇔ (<i>x</i> + 1)e<sup><i>x</i></sup> = <i>a</i></div>
+    <p>令 <i>u</i>(<i>x</i>) = (<i>x</i> + 1)e<sup><i>x</i></sup>，则 <i>u</i>′(<i>x</i>) = (<i>x</i> + 2)e<sup><i>x</i></sup>。</p>
+    <table>
+      <tbody>
+        <tr><th>区间</th><td>(−∞, −2)</td><td>(−2, +∞)</td></tr>
+        <tr><th><i>u</i>′(<i>x</i>)</th><td class="no">−</td><td class="ok">+</td></tr>
+        <tr><th><i>u</i>(<i>x</i>)</th><td>↘</td><td>↗</td></tr>
+      </tbody>
+    </table>
+    <p><i>u</i>(−2) = −e<sup>−2</sup> &lt; 0，<i>u</i>(−1) = 0，<i>u</i>(0) = 1。<i>a</i> &gt; 0 ⇒ <i>u</i>(<i>x</i>) = <i>a</i> 在 (−1, +∞) 内有唯一解 <i>x</i><sub>0</sub>（<i>u</i> 在该区间连续递增，值域 (0, +∞)）。</p>
+    <p><i>x</i> &lt; <i>x</i><sub>0</sub>：<i>x</i> ≥ −2 ⇒ <i>u</i>(<i>x</i>) &lt; <i>a</i>；<i>x</i> &lt; −2 ⇒ <i>u</i>(<i>x</i>) &lt; 0 &lt; <i>a</i>；∴ <i>f</i>′(<i>x</i>) &gt; 0。<i>x</i> &gt; <i>x</i><sub>0</sub> ⇒ <i>u</i>(<i>x</i>) &gt; <i>a</i> ⇒ <i>f</i>′(<i>x</i>) &lt; 0。</p>
+    <div class="f">∴ <i>f</i> ↗ (−∞, <i>x</i><sub>0</sub>)，↘ (<i>x</i><sub>0</sub>, +∞)，<i>x</i><sub>0</sub> 为唯一极大值点</div>
+  </section>
+
+  <section class="card">
+    <h2>18（3）存在性转化为求最小值</h2>
+    <p>由（2）：<i>f</i>(<i>x</i>) ≤ <i>f</i>(<i>x</i><sub>0</sub>) = <i>a</i><i>x</i><sub>0</sub> − <i>x</i><sub>0</sub>e<sup><i>x</i><sub>0</sub></sup>，且</p>
+    <div class="f"><i>a</i> = (<i>x</i><sub>0</sub> + 1)e<sup><i>x</i><sub>0</sub></sup></div>
+    <p>代入得</p>
+    <div class="f"><i>f</i>(<i>x</i><sub>0</sub>) = <i>x</i><sub>0</sub><sup>2</sup>e<sup><i>x</i><sub>0</sub></sup></div>
+    <p>题设等价于：存在 <i>x</i><sub>0</sub> &gt; −1，使</p>
+    <div class="f"><i>b</i> ≥ <i>x</i><sub>0</sub><sup>2</sup>e<sup><i>x</i><sub>0</sub></sup> − (<i>x</i><sub>0</sub> + 1)e<sup><i>x</i><sub>0</sub></sup> = e<sup><i>x</i><sub>0</sub></sup>(<i>x</i><sub>0</sub><sup>2</sup> − <i>x</i><sub>0</sub> − 1)</div>
+    <p>令 <i>g</i>(<i>x</i>) = e<sup><i>x</i></sup>(<i>x</i><sup>2</sup> − <i>x</i> − 1)，则</p>
+    <div class="f"><i>g</i>′(<i>x</i>) = e<sup><i>x</i></sup>(<i>x</i><sup>2</sup> + <i>x</i> − 2) = e<sup><i>x</i></sup>(<i>x</i> + 2)(<i>x</i> − 1)</div>
+    <p><i>x</i> &gt; −1 ⇒ <i>x</i> + 2 &gt; 0 ⇒ sgn <i>g</i>′(<i>x</i>) = sgn(<i>x</i> − 1)：</p>
+    <table>
+      <tbody>
+        <tr><th>区间</th><td>(−1, 1)</td><td>(1, +∞)</td></tr>
+        <tr><th><i>g</i>′(<i>x</i>)</th><td class="no">−</td><td class="ok">+</td></tr>
+        <tr><th><i>g</i>(<i>x</i>)</th><td>↘</td><td>↗</td></tr>
+      </tbody>
+    </table>
+    <div class="f"><i>g</i>(<i>x</i>) ≥ <i>g</i>(1) = −e ⇒ <i>b</i> ≥ −e ⇔ <i>b</i> ∈ [−e, +∞)</div>
+    <div class="note"><b>取等验证：</b><i>b</i> = −e 时取 <i>x</i><sub>0</sub> = 1，对应 <i>a</i> = 2e &gt; 0。此时 <i>f</i> 的最大值 <i>f</i>(1) = e，而 <i>a</i> + <i>b</i> = 2e − e = e，恰好取等 ⇒ <i>b</i> = −e 可取。</div>
+  </section>
+
+  <section class="card">
+    <h2>易错点</h2>
+    <ol class="mist">
+      <li>17（Ⅱ）不说明 <i>a</i><i>x</i> &gt; 0 就直接乘过去；若 <i>a</i> 的符号不确定，必须分类讨论。</li>
+      <li>17（Ⅲ）默认 <i>φ</i> 在 (1, +∞) 上单调递增，漏掉 <i>x</i><sub>2</sub> ≥ e 的情形；<i>φ</i> 的增区间只有 (0, e)。</li>
+      <li>18（2）直接说 <i>u</i>(<i>x</i>) 单调，忽略它在 (−∞, −2) 上递减；要说明 <i>a</i> &gt; 0 时根落在递增段。</li>
+      <li>18（3）把「存在 <i>a</i>」当成「对任意 <i>a</i>」，或忘记 <i>x</i><sub>0</sub> 与 <i>a</i> 一一对应，范围取错。</li>
+    </ol>
+    <div class="mem"><b>一句话记忆：</b>恒成立先分离参数求最值；极值点偏移用对称函数 <i>F</i>(<i>x</i>) = <i>φ</i>(<i>x</i>) + <i>φ</i>(2 − <i>x</i>)，比单调、定大小。</div>
+  </section>
+
+  <footer>个人学习笔记 · 纯静态页面 · 离线可读</footer>
+</div>
+<script>
+(function(){
+  var nav=document.querySelector('.toc'),n=0;if(!nav)return;
+  document.querySelectorAll('.card').forEach(function(c){
+    var h=c.querySelector('h2');if(!h)return;
+    var id='s'+(++n);c.id=id;
+    var a=document.createElement('a');
+    a.href='#'+id;a.textContent=h.textContent;
+    nav.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>

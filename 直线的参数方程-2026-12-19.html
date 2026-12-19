@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>直线的参数方程 · 数学</title>
+<style>
+:root{--ink:#22262b;--sub:#5c6570;--line:#e3e0d8;--bg:#fbfaf6;--acc:#4067c4;--soft:#eaf0fb;--fbg:#f7f4ea;--warn:#c2703a;--warnbg:#fbeee4;--blue:#4067c4;--bsoft:#eaf0fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline}
+sup{top:-.42em}
+sub{bottom:-.2em}
+html{scroll-behavior:smooth}
+a{color:var(--acc)}
+.w{max-width:780px;margin:0 auto;padding:22px 20px 56px;counter-reset:sec}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--acc);padding-bottom:8px}
+.bar h1{margin:0;font-size:22px;flex:1;line-height:1.45;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;font-weight:700}
+.tag{font-size:12px;background:var(--soft);color:var(--acc);border-radius:99px;padding:1px 10px;font-family:system-ui,sans-serif}
+.toc{position:sticky;top:0;z-index:9;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:4px 0;background:var(--bg)}
+.toc:empty{display:none}
+.toc a{flex:none;font-size:13px;color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:#fff}
+.toc a:hover{color:var(--acc);border-color:var(--acc)}
+.ans{display:flex;gap:14px;align-items:center;background:var(--soft);border-left:5px solid var(--acc);border-radius:6px;padding:12px 16px;margin:14px 0}
+.ans b{font-size:21px;color:var(--acc)}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:14px 0;counter-increment:sec}
+.card h2{margin:0 0 10px;font-size:17.5px;color:var(--acc);font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;font-weight:700}
+.card h2::before{content:counter(sec) ". ";opacity:.55;font-family:Georgia,serif}
+.card{scroll-margin-top:56px}
+.f{background:var(--fbg);border-left:3px solid #ddd5c2;border-radius:0 6px 6px 0;padding:10px 14px;margin:10px 0;text-align:center;font-family:"Cambria Math",Cambria,"Times New Roman",Georgia,serif;font-size:17.5px;line-height:1.85;overflow-x:auto}
+.f .frac{font-size:.92em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.88em;line-height:1.1;margin:0 .2em}
+.frac>span:first-child{border-bottom:1.3px solid currentColor;padding:0 .25em .04em}
+.frac>span+span{padding:.04em .25em 0}
+math{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:1.05em}
+math[display=block]{display:block;margin:10px auto;overflow-x:auto}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sub{color:var(--sub);font-size:13.5px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--fbg)}
+.note,.warn,.tip{border-left:4px solid var(--acc);background:var(--soft);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:15px}
+.warn{border-color:var(--warn);background:var(--warnbg)}
+.tip{border-color:var(--blue);background:var(--bsoft)}
+details{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;color:var(--acc)}
+.ok{color:#1d7a4f;font-weight:700}.no{color:#b4453c;font-weight:700}
+.steps{margin:8px 0;padding-left:1.2em}
+.steps li{margin:6px 0}
+.mist{list-style:none;padding:0;margin:8px 0;counter-reset:mk}
+.mist li{position:relative;padding:7px 0 7px 34px;border-bottom:1px dashed #ece8de}
+.mist li:last-child{border-bottom:0}
+.mist li::before{counter-increment:mk;content:counter(mk);position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:50%;background:var(--warnbg);color:var(--warn);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif}
+.opts{list-style:none;padding:0;margin:8px 0}
+.opts li{padding:7px 0;border-bottom:1px dashed #ece8de}
+.opts li:last-child{border-bottom:0}
+.opts b{display:inline-block;min-width:2.8em;padding-right:.2em}
+.mem{background:var(--soft);border-left:4px solid var(--acc);border-radius:6px;color:var(--ink);padding:12px 16px;margin:14px 0;font-size:15px}
+.mem b{color:var(--acc)}
+.demo{background:#fcfbf7;border:1px dashed var(--line);border-radius:9px;padding:10px 14px;margin:10px 0}
+.ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.ctrl input[type=range]{flex:1;min-width:140px;accent-color:var(--acc)}
+.ctrl output{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:15px}
+figure{margin:14px 0;text-align:center}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+footer{margin-top:24px;text-align:center;font-size:12.5px;color:#9a9587}
+@media(min-width:1240px){
+.toc{position:fixed;left:calc(50% - 610px);top:96px;width:150px;display:block;background:none;padding:0;overflow:auto;max-height:80vh}
+.toc a{display:block;border:0;border-left:2px solid var(--line);border-radius:0;background:none;padding:4px 10px;margin:2px 0;white-space:normal}
+.toc a:hover{border-left-color:var(--acc)}
+.card{scroll-margin-top:14px}
+}
+@media(max-width:640px){.g2{grid-template-columns:1fr}body{font-size:16px}.w{padding:16px 14px 48px}.card{padding:14px 15px}}
+@media print{
+@page{margin:18mm}
+body{background:#fff;font-size:11.5pt}
+.card{break-inside:avoid;border-color:#ddd}
+.w{max-width:none;padding:0}
+.ctrl,.toc{display:none}
+.f{background:#fff;border-left:1px solid #ccc}
+.mem{background:#fff;border:1px solid #ccc;border-left:4px solid #4067c4;color:#000}
+footer{display:none}
+}
+
+</style>
+</head>
+<body>
+<div class="w">
+
+  <div class="bar"><h1>直线的参数方程 · 直观理解</h1><span class="tag">数学 · 解析几何</span></div>
+
+  <nav class="toc"></nav>
+
+  <div class="ans"><b>式</b><div>过 <i>M</i><sub>0</sub>(<i>x</i><sub>0</sub>, <i>y</i><sub>0</sub>)、倾斜角 <i>α</i> 的直线：<br><i>x</i> = <i>x</i><sub>0</sub> + <i>t</i> cos <i>α</i>，<i>y</i> = <i>y</i><sub>0</sub> + <i>t</i> sin <i>α</i>；|<i>M</i><sub>0</sub><i>M</i>| = |<i>t</i>|</div></div>
+
+  <section class="card">
+    <h2>从“走”的想法看参数方程</h2>
+    <p>把直线看成一个点从 <i>M</i><sub>0</sub>(<i>x</i><sub>0</sub>, <i>y</i><sub>0</sub>) 出发，沿固定方向一直走；用 <i>t</i> 记录“走了多少”。</p>
+    <p>方向取单位向量 (cos <i>α</i>, sin <i>α</i>)，其中 <i>α</i> 是倾斜角。由 cos<sup>2</sup><i>α</i> + sin<sup>2</sup><i>α</i> = 1 ⇒ 该方向向量长度为 1。</p>
+    <div class="f"><i>x</i> = <i>x</i><sub>0</sub> + <i>t</i> cos <i>α</i></div>
+    <div class="f"><i>y</i> = <i>y</i><sub>0</sub> + <i>t</i> sin <i>α</i></div>
+    <p><i>t</i> ∈ R，<i>α</i> ∈ [0, π)。<i>t</i> = 0 ⇒ 回到 <i>M</i><sub>0</sub>；<i>t</i> &gt; 0 与方向向量同侧；<i>t</i> &lt; 0 在反向一侧。</p>
+    <figure>
+      <svg viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="参数 t 的正负方向示意">
+        <line x1="60" y1="165" x2="580" y2="55" stroke="#4067c4" stroke-width="1.8"/>
+        <line x1="566" y1="49" x2="580" y2="55" stroke="#4067c4" stroke-width="1.8"/>
+        <line x1="573" y1="67" x2="580" y2="55" stroke="#4067c4" stroke-width="1.8"/>
+        <circle cx="300" cy="114" r="5" fill="#4067c4"/>
+        <circle cx="440" cy="85" r="4.5" fill="#fff" stroke="#4067c4" stroke-width="1.8"/>
+        <circle cx="170" cy="142" r="4.5" fill="#fff" stroke="#4067c4" stroke-width="1.8"/>
+        <text x="493" y="34" font-size="15" fill="#5c6570">t 增大的方向</text>
+        <text x="232" y="146" font-size="15" fill="#22262b">M₀(x₀, y₀)，t = 0</text>
+        <text x="452" y="76" font-size="15" fill="#22262b">t &gt; 0</text>
+        <text x="105" y="162" font-size="15" fill="#22262b">t &lt; 0</text>
+      </svg>
+      <figcaption>沿单位方向向量前进：前进 1 个单位长度，参数 t 增加 1；反方向 t 为负。</figcaption>
+    </figure>
+    <div class="demo">
+      <div class="ctrl"><label for="tRange">拖动 <i>t</i></label><input id="tRange" type="range" min="-3" max="3" step="0.1" value="2"><output id="tOut">t = 2.0：M(2.73, 2.00)，|M₀M| = 2.00</output></div>
+      <p class="sub">示例取 <i>M</i><sub>0</sub>(1, 1)，<i>α</i> = 30°：cos <i>α</i> = <span class="frac"><span>√3</span><span>2</span></span>，sin <i>α</i> = <span class="frac"><span>1</span><span>2</span></span>。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><i>t</i> 的几何意义：|<i>t</i>| 就是距离</h2>
+    <p>把直线上参数为 <i>t</i> 的点记为 <i>M</i>(<i>x</i>, <i>y</i>)，则</p>
+    <div class="f"><i>x</i> − <i>x</i><sub>0</sub> = <i>t</i> cos <i>α</i></div>
+    <div class="f"><i>y</i> − <i>y</i><sub>0</sub> = <i>t</i> sin <i>α</i></div>
+    <p>两式平方相加：</p>
+    <div class="f">|<i>M</i><sub>0</sub><i>M</i>|<sup>2</sup> = (<i>x</i> − <i>x</i><sub>0</sub>)<sup>2</sup> + (<i>y</i> − <i>y</i><sub>0</sub>)<sup>2</sup> = <i>t</i><sup>2</sup>(cos<sup>2</sup><i>α</i> + sin<sup>2</sup><i>α</i>) = <i>t</i><sup>2</sup></div>
+    <div class="f">∴ |<i>M</i><sub>0</sub><i>M</i>| = |<i>t</i>|</div>
+    <p>|<i>t</i>| 是距离；<i>t</i> 的正负表示点在 <i>M</i><sub>0</sub> 的哪一侧：<i>t</i> &gt; 0 在方向向量一侧，<i>t</i> &lt; 0 在另一侧。</p>
+    <p>它与斜率的关系：cos <i>α</i> ≠ 0 时，消去 <i>t</i> ⇒</p>
+    <div class="f"><span class="frac"><span><i>y</i> − <i>y</i><sub>0</sub></span><span><i>x</i> − <i>x</i><sub>0</sub></span></span> = tan <i>α</i> = <i>k</i></div>
+    <p><i>α</i> = π/2 时 cos <i>α</i> = 0 ⇒ <i>x</i> = <i>x</i><sub>0</sub>，<i>y</i> = <i>y</i><sub>0</sub> + <i>t</i>；竖直线也能写，不必单独讨论斜率不存在。</p>
+  </section>
+
+  <section class="card">
+    <h2>一般参数方程与标准参数方程</h2>
+    <p>方向向量不必取单位向量。取方向向量 (<i>a</i>, <i>b</i>)（不全为 0）：</p>
+    <div class="f"><i>x</i> = <i>x</i><sub>0</sub> + <i>at</i></div>
+    <div class="f"><i>y</i> = <i>y</i><sub>0</sub> + <i>bt</i></div>
+    <p>此时</p>
+    <div class="f">|<i>M</i><sub>0</sub><i>M</i>| = |<i>t</i>|√(<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>)</div>
+    <p>⇒ |<i>t</i>| = <span class="frac"><span>|<i>M</i><sub>0</sub><i>M</i>|</span><span>√(<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>)</span></span>；只有 <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = 1 时，|<i>t</i>| 才直接等于距离。</p>
+    <table>
+      <thead><tr><th>形式</th><th>方向向量</th><th>|<i>t</i>| 的意义</th></tr></thead>
+      <tbody>
+        <tr><td>标准</td><td>(cos <i>α</i>, sin <i>α</i>)</td><td>|<i>t</i>| = |<i>M</i><sub>0</sub><i>M</i>|</td></tr>
+        <tr><td>一般</td><td>(<i>a</i>, <i>b</i>)</td><td>|<i>t</i>| = <span class="frac"><span>|<i>M</i><sub>0</sub><i>M</i>|</span><span>√(<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>)</span></span></td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>化标准：</b>把方向向量除以它的长度 √(<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>)。例：<i>x</i> = 1 + 2<i>t</i>，<i>y</i> = 2 + 2<i>t</i> 的方向向量 (2, 2)，长度 2√2；令 <i>s</i> = 2√2<i>t</i> ⇒</div>
+    <div class="f"><i>x</i> = 1 + <span class="frac"><span>√2</span><span>2</span></span><i>s</i></div>
+    <div class="f"><i>y</i> = 2 + <span class="frac"><span>√2</span><span>2</span></span><i>s</i></div>
+    <div class="tip"><b>常见非标准写法：</b>写成 <i>x</i> = <i>x</i><sub>0</sub> + <i>mt</i>，<i>y</i> = <i>y</i><sub>0</sub> + <i>t</i>（即 <i>x</i> = <i>m</i>(<i>y</i> − <i>y</i><sub>0</sub>) + <i>x</i><sub>0</sub>），方向向量 (<i>m</i>, 1)，长度 √(<i>m</i><sup>2</sup> + 1)；|<i>t</i>| 不是距离，距离是 |<i>t</i>|√(<i>m</i><sup>2</sup> + 1)。</div>
+  </section>
+
+  <section class="card">
+    <h2>和韦达定理配合：直接读距离</h2>
+    <p>标准参数方程下，直线与曲线交于 <i>A</i>、<i>B</i>，对应参数 <i>t</i><sub>1</sub>、<i>t</i><sub>2</sub>：</p>
+    <div class="f">|<i>M</i><sub>0</sub><i>A</i>| = |<i>t</i><sub>1</sub>|，|<i>M</i><sub>0</sub><i>B</i>| = |<i>t</i><sub>2</sub>|</div>
+    <div class="f">|<i>M</i><sub>0</sub><i>A</i>|·|<i>M</i><sub>0</sub><i>B</i>| = |<i>t</i><sub>1</sub><i>t</i><sub>2</sub>|</div>
+    <div class="f">|<i>AB</i>| = |<i>t</i><sub>1</sub> − <i>t</i><sub>2</sub>|</div>
+    <p>把参数方程代入曲线方程，得到关于 <i>t</i> 的一元二次方程；用韦达定理读出 <i>t</i><sub>1</sub> + <i>t</i><sub>2</sub> 与 <i>t</i><sub>1</sub><i>t</i><sub>2</sub>，不必解出交点坐标。</p>
+    <div class="note"><b>例：</b>圆 <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = 4，<i>M</i><sub>0</sub>(1, 0)，过 <i>M</i><sub>0</sub> 的直线倾斜角 60°，与圆交于 <i>A</i>、<i>B</i>。用标准参数方程：</div>
+    <div class="f"><i>x</i> = 1 + <span class="frac"><span>1</span><span>2</span></span><i>t</i></div>
+    <div class="f"><i>y</i> = <span class="frac"><span>√3</span><span>2</span></span><i>t</i></div>
+    <p>代入 <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = 4：</p>
+    <div class="f">(1 + <span class="frac"><span><i>t</i></span><span>2</span></span>)<sup>2</sup> + (<span class="frac"><span>√3<i>t</i></span><span>2</span></span>)<sup>2</sup> = 4</div>
+    <div class="f">⇒ 1 + <i>t</i> + <span class="frac"><span><i>t</i><sup>2</sup></span><span>4</span></span> + <span class="frac"><span>3<i>t</i><sup>2</sup></span><span>4</span></span> = 4</div>
+    <div class="f">⇒ <i>t</i><sup>2</sup> + <i>t</i> − 3 = 0</div>
+    <div class="f">⇒ <i>t</i><sub>1</sub> + <i>t</i><sub>2</sub> = −1，<i>t</i><sub>1</sub><i>t</i><sub>2</sub> = −3</div>
+    <div class="f">∴ |<i>M</i><sub>0</sub><i>A</i>|·|<i>M</i><sub>0</sub><i>B</i>| = |<i>t</i><sub>1</sub><i>t</i><sub>2</sub>| = 3</div>
+    <div class="f">|<i>AB</i>| = |<i>t</i><sub>1</sub> − <i>t</i><sub>2</sub>| = √((<i>t</i><sub>1</sub> + <i>t</i><sub>2</sub>)<sup>2</sup> − 4<i>t</i><sub>1</sub><i>t</i><sub>2</sub>) = √13</div>
+  </section>
+
+  <section class="card">
+    <h2>易错点</h2>
+    <ol class="mist">
+      <li>标准形式的方向向量必须是单位向量；设成 <i>x</i> = <i>x</i><sub>0</sub> + <i>at</i>，<i>y</i> = <i>y</i><sub>0</sub> + <i>bt</i> 后，|<i>M</i><sub>0</sub><i>M</i>| = |<i>t</i>|√(<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>)，别直接把 |<i>t</i>| 当距离。</li>
+      <li><i>t</i><sub>1</sub><i>t</i><sub>2</sub> 可正可负：同号表示 <i>A</i>、<i>B</i> 在 <i>M</i><sub>0</sub> 同侧，异号表示两侧；长度乘积要取 |<i>t</i><sub>1</sub><i>t</i><sub>2</sub>|。</li>
+      <li>参数 <i>t</i> 与截距 <i>t</i> 不是一回事：<i>y</i> = <i>kx</i> + <i>t</i> 的 <i>t</i> 是截距，参数方程的 <i>t</i> 是带符号距离；同一题里换字母（如用 <i>s</i> 或 <i>λ</i>）避免混淆。</li>
+      <li>倾斜角 <i>α</i> = π/2 时 cos <i>α</i> = 0，方程变成 <i>x</i> = <i>x</i><sub>0</sub>，<i>y</i> = <i>y</i><sub>0</sub> + <i>t</i>；竖直线同样适用，不要漏掉。</li>
+      <li>若定点是参数为 <i>t</i><sub>0</sub> 的点，则它到参数为 <i>t</i><sub>1</sub> 的点距离是 |<i>t</i><sub>1</sub> − <i>t</i><sub>0</sub>|，不是 |<i>t</i><sub>1</sub>|。</li>
+    </ol>
+    <div class="mem"><b>一句话记忆：</b>单位方向走 <i>t</i> 步，|<i>t</i>| 是距离，正负定方向；联立曲线得二次方程，|<i>t</i><sub>1</sub><i>t</i><sub>2</sub>| 直接给长度积。</div>
+  </section>
+
+  <footer>个人学习笔记 · 纯静态页面 · 离线可读</footer>
+</div>
+<script>
+(function(){
+  var nav=document.querySelector('.toc'),n=0;if(!nav)return;
+  document.querySelectorAll('.card').forEach(function(c){
+    var h=c.querySelector('h2');if(!h)return;
+    var id='s'+(++n);c.id=id;
+    var a=document.createElement('a');
+    a.href='#'+id;a.textContent=h.textContent;
+    nav.appendChild(a);
+  });
+})();
+(function(){
+  var r=document.getElementById('tRange'),o=document.getElementById('tOut');
+  if(!r||!o)return;
+  var x0=1,y0=1,c=Math.cos(Math.PI/6),s=Math.sin(Math.PI/6);
+  function upd(){
+    var t=parseFloat(r.value),x=x0+t*c,y=y0+t*s;
+    o.textContent='t = '+t.toFixed(1)+'：M('+x.toFixed(2)+', '+y.toFixed(2)+')，|M₀M| = '+Math.abs(t).toFixed(2);
+  }
+  r.addEventListener('input',upd);upd();
+})();
+</script>
+</body>
+</html>

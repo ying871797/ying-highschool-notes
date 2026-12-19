@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>轨迹与切线判定 · 数学</title>
+<style>
+:root{--ink:#22262b;--sub:#5c6570;--line:#e3e0d8;--bg:#fbfaf6;--acc:#4067c4;--soft:#eaf0fb;--fbg:#f7f4ea;--warn:#c2703a;--warnbg:#fbeee4;--blue:#4067c4;--bsoft:#eaf0fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline}
+sup{top:-.42em}
+sub{bottom:-.2em}
+html{scroll-behavior:smooth}
+a{color:var(--acc)}
+.w{max-width:780px;margin:0 auto;padding:22px 20px 56px;counter-reset:sec}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--acc);padding-bottom:8px}
+.bar h1{margin:0;font-size:22px;flex:1;line-height:1.45;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;font-weight:700}
+.tag{font-size:12px;background:var(--soft);color:var(--acc);border-radius:99px;padding:1px 10px;font-family:system-ui,sans-serif}
+.toc{position:sticky;top:0;z-index:9;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:4px 0;background:var(--bg)}
+.toc:empty{display:none}
+.toc a{flex:none;font-size:13px;color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:#fff}
+.toc a:hover{color:var(--acc);border-color:var(--acc)}
+.ans{display:flex;gap:14px;align-items:center;background:var(--soft);border-left:5px solid var(--acc);border-radius:6px;padding:12px 16px;margin:14px 0}
+.ans b{font-size:21px;color:var(--acc)}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:14px 0;counter-increment:sec}
+.card h2{margin:0 0 10px;font-size:17.5px;color:var(--acc);font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;font-weight:700}
+.card h2::before{content:counter(sec) ". ";opacity:.55;font-family:Georgia,serif}
+.card{scroll-margin-top:56px}
+.f{background:var(--fbg);border-left:3px solid #ddd5c2;border-radius:0 6px 6px 0;padding:10px 14px;margin:10px 0;text-align:center;font-family:"Cambria Math",Cambria,"Times New Roman",Georgia,serif;font-size:17.5px;line-height:1.85;overflow-x:auto}
+.f .frac{font-size:.92em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.88em;line-height:1.1;margin:0 .2em}
+.frac>span:first-child{border-bottom:1.3px solid currentColor;padding:0 .25em .04em}
+.frac>span+span{padding:.04em .25em 0}
+math{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:1.05em}
+math[display=block]{display:block;margin:10px auto;overflow-x:auto}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sub{color:var(--sub);font-size:13.5px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--fbg)}
+.note,.warn,.tip{border-left:4px solid var(--acc);background:var(--soft);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:15px}
+.warn{border-color:var(--warn);background:var(--warnbg)}
+.tip{border-color:var(--blue);background:var(--bsoft)}
+details{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;color:var(--acc)}
+.ok{color:#1d7a4f;font-weight:700}.no{color:#b4453c;font-weight:700}
+.steps{margin:8px 0;padding-left:1.2em}
+.steps li{margin:6px 0}
+.mist{list-style:none;padding:0;margin:8px 0;counter-reset:mk}
+.mist li{position:relative;padding:7px 0 7px 34px;border-bottom:1px dashed #ece8de}
+.mist li:last-child{border-bottom:0}
+.mist li::before{counter-increment:mk;content:counter(mk);position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:50%;background:var(--warnbg);color:var(--warn);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif}
+.opts{list-style:none;padding:0;margin:8px 0}
+.opts li{padding:7px 0;border-bottom:1px dashed #ece8de}
+.opts li:last-child{border-bottom:0}
+.opts b{display:inline-block;min-width:2.8em;padding-right:.2em}
+.mem{background:var(--soft);border-left:4px solid var(--acc);border-radius:6px;color:var(--ink);padding:12px 16px;margin:14px 0;font-size:15px}
+.mem b{color:var(--acc)}
+.demo{background:#fcfbf7;border:1px dashed var(--line);border-radius:9px;padding:10px 14px;margin:10px 0}
+.ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.ctrl input[type=range]{flex:1;min-width:140px;accent-color:var(--acc)}
+.ctrl output{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:15px}
+figure{margin:14px 0;text-align:center}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+footer{margin-top:24px;text-align:center;font-size:12.5px;color:#9a9587}
+@media(min-width:1240px){
+.toc{position:fixed;left:calc(50% - 610px);top:96px;width:150px;display:block;background:none;padding:0;overflow:auto;max-height:80vh}
+.toc a{display:block;border:0;border-left:2px solid var(--line);border-radius:0;background:none;padding:4px 10px;margin:2px 0;white-space:normal}
+.toc a:hover{border-left-color:var(--acc)}
+.card{scroll-margin-top:14px}
+}
+@media(max-width:640px){.g2{grid-template-columns:1fr}body{font-size:16px}.w{padding:16px 14px 48px}.card{padding:14px 15px}}
+@media print{
+@page{margin:18mm}
+body{background:#fff;font-size:11.5pt}
+.card{break-inside:avoid;border-color:#ddd}
+.w{max-width:none;padding:0}
+.ctrl,.toc{display:none}
+.f{background:#fff;border-left:1px solid #ccc}
+.mem{background:#fff;border:1px solid #ccc;border-left:4px solid #4067c4;color:#000}
+footer{display:none}
+}
+</style>
+</head>
+<body>
+<div class="w">
+
+  <div class="bar"><h1>轨迹与切线判定 · 例 2</h1><span class="tag">数学 · 圆锥曲线</span></div>
+
+  <nav class="toc"></nav>
+
+  <section class="card">
+    <h2>题干</h2>
+    <p><b>例 2</b>　在平面直角坐标系中，已知点 <i>F</i>(1, 0)，直线 <i>x</i> = 4 与 <i>x</i> 轴交于点 <i>K</i>，动点 <i>M</i> 满足 6|<i>MF</i>| = <i>MK</i>·<i>FK</i>（<i>MK</i>、<i>FK</i> 为向量）。记点 <i>M</i> 的轨迹为曲线 <i>C</i>。</p>
+    <p>（1）求曲线 <i>C</i> 的方程；</p>
+    <p>（2）已知过坐标原点 <i>O</i> 且斜率为 <i>k</i>（<i>k</i> ≠ 0）的直线 <i>l</i><sub>1</sub> 与曲线 <i>C</i> 交于 <i>A</i><sub>1</sub>、<i>B</i><sub>1</sub> 两点，过点 <i>F</i> 且斜率为 <span class="frac"><span>2√3</span><span>3</span></span><i>k</i> 的直线 <i>l</i><sub>2</sub> 与圆 <i>O</i>: <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = 4 交于 <i>A</i><sub>2</sub>、<i>B</i><sub>2</sub> 两点，且 <i>A</i><sub>1</sub>、<i>A</i><sub>2</sub> 在 <i>x</i> 轴同侧。</p>
+    <p>① 求证：|<i>A</i><sub>1</sub><i>B</i><sub>1</sub>| = |<i>A</i><sub>2</sub><i>B</i><sub>2</sub>|；</p>
+    <p>② 若点 <i>B</i><sub>2</sub> 关于 <i>O</i> 的对称点为 <i>A</i><sub>3</sub>，请探究：当 <i>k</i> 变化时，直线 <i>A</i><sub>2</sub><i>A</i><sub>3</sub> 与曲线 <i>C</i> 的位置关系，并说明理由。</p>
+  </section>
+
+  <div class="ans"><b>（1）</b><div><i>C</i>: <span class="frac"><span><i>x</i><sup>2</sup></span><span>4</span></span> + <span class="frac"><span><i>y</i><sup>2</sup></span><span>3</span></span> = 1</div></div>
+  <div class="ans"><b>（2）</b><div>① |<i>A</i><sub>1</sub><i>B</i><sub>1</sub>| = |<i>A</i><sub>2</sub><i>B</i><sub>2</sub>|；② 当 <i>k</i> 变化时，<i>A</i><sub>2</sub><i>A</i><sub>3</sub> 始终与 <i>C</i> 相切</div></div>
+
+  <section class="card">
+    <h2>第（1）问：由数量积化简求轨迹</h2>
+    <p>设 <i>M</i>(<i>x</i>, <i>y</i>)。由 <i>F</i>(1, 0)、<i>K</i>(4, 0)：</p>
+    <p><i>MK</i> = (4 − <i>x</i>, −<i>y</i>)，<i>FK</i> = (3, 0)。</p>
+    <div class="f"><i>MK</i>·<i>FK</i> = (4 − <i>x</i>, −<i>y</i>)·(3, 0) = 3(4 − <i>x</i>)</div>
+    <div class="f">6√((<i>x</i> − 1)<sup>2</sup> + <i>y</i><sup>2</sup>) = 3(4 − <i>x</i>)</div>
+    <div class="f">⇒ 2√((<i>x</i> − 1)<sup>2</sup> + <i>y</i><sup>2</sup>) = 4 − <i>x</i></div>
+    <div class="f">⇒ 4[(<i>x</i> − 1)<sup>2</sup> + <i>y</i><sup>2</sup>] = (4 − <i>x</i>)<sup>2</sup></div>
+    <div class="f">⇒ 3<i>x</i><sup>2</sup> + 4<i>y</i><sup>2</sup> = 12</div>
+    <div class="f">∴ <i>C</i>: <span class="frac"><span><i>x</i><sup>2</sup></span><span>4</span></span> + <span class="frac"><span><i>y</i><sup>2</sup></span><span>3</span></span> = 1</div>
+    <div class="note"><b>范围与增根：</b>原式要求 4 − <i>x</i> ≥ 0；所得椭圆上 <i>x</i> ∈ [−2, 2]，自动满足，平方无增根。</div>
+  </section>
+
+  <section class="card">
+    <h2>第（2）①：分别用弦长公式算两条弦</h2>
+    <p><b><i>l</i><sub>1</sub> 截 <i>C</i>：</b><i>l</i><sub>1</sub>: <i>y</i> = <i>kx</i>。代入 <i>C</i>：</p>
+    <div class="f"><span class="frac"><span><i>x</i><sup>2</sup></span><span>4</span></span> + <span class="frac"><span><i>k</i><sup>2</sup><i>x</i><sup>2</sup></span><span>3</span></span> = 1</div>
+    <div class="f">⇒ (3 + 4<i>k</i><sup>2</sup>)<i>x</i><sup>2</sup> = 12</div>
+    <div class="f">⇒ <i>x</i><sub>1</sub><sup>2</sup> = <span class="frac"><span>12</span><span>3 + 4<i>k</i><sup>2</sup></span></span></div>
+    <p>椭圆关于 <i>O</i> 中心对称，<i>l</i><sub>1</sub> 过 <i>O</i> ⇒ <i>O</i> 是 <i>A</i><sub>1</sub><i>B</i><sub>1</sub> 的中点 ⇒</p>
+    <div class="f">|<i>A</i><sub>1</sub><i>B</i><sub>1</sub>| = 2|<i>OA</i><sub>1</sub>| = 2√(<i>x</i><sub>1</sub><sup>2</sup> + <i>y</i><sub>1</sub><sup>2</sup>)</div>
+    <div class="f">= 2√((1 + <i>k</i><sup>2</sup>)<i>x</i><sub>1</sub><sup>2</sup>) = 2√(<span class="frac"><span>12(1 + <i>k</i><sup>2</sup>)</span><span>3 + 4<i>k</i><sup>2</sup></span></span>)</div>
+    <div class="f">= <span class="frac"><span>4√3√(1 + <i>k</i><sup>2</sup>)</span><span>√(3 + 4<i>k</i><sup>2</sup>)</span></span></div>
+    <p><b><i>l</i><sub>2</sub> 截圆 <i>O</i>：</b>斜率 <span class="frac"><span>2√3</span><span>3</span></span><i>k</i>，过 <i>F</i>(1, 0) ⇒</p>
+    <div class="f"><i>l</i><sub>2</sub>: <i>y</i> = <span class="frac"><span>2√3</span><span>3</span></span><i>k</i>(<i>x</i> − 1)</div>
+    <div class="f">⇒ 2√3<i>kx</i> − 3<i>y</i> − 2√3<i>k</i> = 0</div>
+    <div class="f"><i>d</i><sub>2</sub><sup>2</sup> = <span class="frac"><span>(2√3<i>k</i>)<sup>2</sup></span><span>(2√3<i>k</i>)<sup>2</sup> + 3<sup>2</sup></span></span> = <span class="frac"><span>12<i>k</i><sup>2</sup></span><span>12<i>k</i><sup>2</sup> + 9</span></span> = <span class="frac"><span>4<i>k</i><sup>2</sup></span><span>4<i>k</i><sup>2</sup> + 3</span></span></div>
+    <div class="f">|<i>A</i><sub>2</sub><i>B</i><sub>2</sub>| = 2√(2<sup>2</sup> − <i>d</i><sub>2</sub><sup>2</sup>) = 2√(4 − <span class="frac"><span>4<i>k</i><sup>2</sup></span><span>4<i>k</i><sup>2</sup> + 3</span></span>)</div>
+    <div class="f">= 2√(<span class="frac"><span>12(1 + <i>k</i><sup>2</sup>)</span><span>3 + 4<i>k</i><sup>2</sup></span></span>) = <span class="frac"><span>4√3√(1 + <i>k</i><sup>2</sup>)</span><span>√(3 + 4<i>k</i><sup>2</sup>)</span></span></div>
+    <div class="f">∴ |<i>A</i><sub>1</sub><i>B</i><sub>1</sub>| = |<i>A</i><sub>2</sub><i>B</i><sub>2</sub>|</div>
+  </section>
+
+  <section class="card">
+    <h2>第（2）② 第 1 步：由直径得垂直，把距离化成半弦</h2>
+    <p><i>A</i><sub>3</sub> 与 <i>B</i><sub>2</sub> 关于 <i>O</i> 对称 ⇒ <i>O</i> 是 <i>B</i><sub>2</sub><i>A</i><sub>3</sub> 的中点，<i>B</i><sub>2</sub><i>A</i><sub>3</sub> 是圆 <i>O</i> 的直径（<i>B</i><sub>2</sub>、<i>A</i><sub>3</sub> 都在圆 <i>O</i> 上）。</p>
+    <p><i>A</i><sub>2</sub> 在圆 <i>O</i> 上 ⇒ ∠<i>B</i><sub>2</sub><i>A</i><sub>2</sub><i>A</i><sub>3</sub> = 90° ⇒ <i>A</i><sub>2</sub><i>A</i><sub>3</sub> ⊥ <i>A</i><sub>2</sub><i>B</i><sub>2</sub>，即 <i>A</i><sub>2</sub><i>A</i><sub>3</sub> ⊥ <i>l</i><sub>2</sub>。</p>
+    <p>在直角三角形 <i>A</i><sub>2</sub><i>B</i><sub>2</sub><i>A</i><sub>3</sub> 中，<i>O</i> 是斜边 <i>B</i><sub>2</sub><i>A</i><sub>3</sub> 的中点。过 <i>O</i> 作 <i>A</i><sub>2</sub><i>A</i><sub>3</sub> 的垂线，它平行于 <i>A</i><sub>2</sub><i>B</i><sub>2</sub>，由三角形中位线定理，垂线段长为 |<i>A</i><sub>2</sub><i>B</i><sub>2</sub>| 的一半：</p>
+    <div class="f"><i>d</i> = <i>d</i>(<i>O</i>, <i>A</i><sub>2</sub><i>A</i><sub>3</sub>) = <span class="frac"><span>|<i>A</i><sub>2</sub><i>B</i><sub>2</sub>|</span><span>2</span></span></div>
+    <p>由 ① 的 |<i>A</i><sub>2</sub><i>B</i><sub>2</sub>|：</p>
+    <div class="f"><i>d</i><sup>2</sup> = <span class="frac"><span>|<i>A</i><sub>2</sub><i>B</i><sub>2</sub>|<sup>2</sup></span><span>4</span></span> = <span class="frac"><span>12(1 + <i>k</i><sup>2</sup>)</span><span>3 + 4<i>k</i><sup>2</sup></span></span></div>
+  </section>
+
+  <section class="card">
+    <h2>第（2）② 第 2 步：写出方程，判别式 Δ = 0</h2>
+    <p><i>A</i><sub>2</sub><i>A</i><sub>3</sub> ⊥ <i>l</i><sub>2</sub>，而 <i>l</i><sub>2</sub> 斜率为 <span class="frac"><span>2√3</span><span>3</span></span><i>k</i> ⇒ <i>A</i><sub>2</sub><i>A</i><sub>3</sub> 斜率</p>
+    <div class="f"><i>n</i> = −<span class="frac"><span>3</span><span>2√3<i>k</i></span></span> = −<span class="frac"><span>√3</span><span>2<i>k</i></span></span></div>
+    <p>设 <i>A</i><sub>2</sub><i>A</i><sub>3</sub>: <i>y</i> = <i>nx</i> + <i>t</i>（<i>k</i> ≠ 0 ⇒ <i>n</i> 存在且有限，<i>A</i><sub>2</sub><i>A</i><sub>3</sub> 不竖直）。<i>O</i> 到它的距离为 |<i>t</i>|/√(1 + <i>n</i><sup>2</sup>)：</p>
+    <div class="f"><i>t</i><sup>2</sup> = <i>d</i><sup>2</sup>(1 + <i>n</i><sup>2</sup>)</div>
+    <div class="f"><i>n</i><sup>2</sup> = <span class="frac"><span>3</span><span>4<i>k</i><sup>2</sup></span></span></div>
+    <div class="f"><i>t</i><sup>2</sup> = <span class="frac"><span>12(1 + <i>k</i><sup>2</sup>)</span><span>3 + 4<i>k</i><sup>2</sup></span></span> · <span class="frac"><span>4<i>k</i><sup>2</sup> + 3</span><span>4<i>k</i><sup>2</sup></span></span></div>
+    <div class="f">⇒ <i>t</i><sup>2</sup> = <span class="frac"><span>3(1 + <i>k</i><sup>2</sup>)</span><span><i>k</i><sup>2</sup></span></span></div>
+    <p>联立 <i>y</i> = <i>nx</i> + <i>t</i> 与 <i>C</i>：两边乘 12 得</p>
+    <div class="f">3<i>x</i><sup>2</sup> + 4(<i>nx</i> + <i>t</i>)<sup>2</sup> = 12</div>
+    <div class="f">⇒ (3 + 4<i>n</i><sup>2</sup>)<i>x</i><sup>2</sup> + 8<i>ntx</i> + (4<i>t</i><sup>2</sup> − 12) = 0</div>
+    <div class="f">Δ = (8<i>nt</i>)<sup>2</sup> − 4(3 + 4<i>n</i><sup>2</sup>)(4<i>t</i><sup>2</sup> − 12)</div>
+    <div class="f">Δ = 48(3 + 4<i>n</i><sup>2</sup> − <i>t</i><sup>2</sup>)</div>
+    <div class="f">3 + 4<i>n</i><sup>2</sup> = 3 + <span class="frac"><span>3</span><span><i>k</i><sup>2</sup></span></span> = <span class="frac"><span>3(1 + <i>k</i><sup>2</sup>)</span><span><i>k</i><sup>2</sup></span></span> = <i>t</i><sup>2</sup></div>
+    <div class="f">∴ Δ = 0（对一切 <i>k</i> ≠ 0）</div>
+    <p>二次项系数 3 + 4<i>n</i><sup>2</sup> &gt; 0，方程有且只有一个实数解（重根）⇒ <i>A</i><sub>2</sub><i>A</i><sub>3</sub> 与 <i>C</i> 只有一个公共点 ⇒ 相切。</p>
+    <div class="warn"><b>不是“相交”：</b>Δ = 0 是重根，只有一个公共点；Δ &gt; 0 才是两个公共点的相交。</div>
+    <div class="note"><b>k 的符号与边界：</b><i>k</i> ≠ 0 ⇒ <i>n</i> = −√3/(2<i>k</i>) 有定义、3 + 4<i>n</i><sup>2</sup> &gt; 0；<i>k</i> &gt; 0 与 <i>k</i> &lt; 0 只改变取哪条平行切线及 <i>t</i> 的符号，Δ 恒为 0。∴ 当 <i>k</i> 变化时，位置关系不变，始终相切。</div>
+    <div class="tip"><b>换参数 m 的短写法：</b>令 <i>m</i> = <span class="frac"><span>2√3</span><span>3</span></span><i>k</i>，则 <i>A</i><sub>2</sub><i>A</i><sub>3</sub>: <i>x</i> + <i>my</i> = <i>c</i>，距离给出 <i>c</i><sup>2</sup> = 4 + 3<i>m</i><sup>2</sup>，这恰是直线 <i>x</i> + <i>my</i> = <i>c</i> 与椭圆 <i>C</i> 相切的条件。</div>
+  </section>
+
+  <section class="card">
+    <h2>第（2）② 题解法：求交点 <i>A</i><sub>2</sub>，用圆上条件</h2>
+    <p>由 <i>B</i><sub>2</sub><i>A</i><sub>3</sub> 为直径 ⇒ ∠<i>B</i><sub>2</sub><i>A</i><sub>2</sub><i>A</i><sub>3</sub> = 90° ⇒ <i>A</i><sub>2</sub><i>A</i><sub>3</sub> ⊥ <i>A</i><sub>2</sub><i>B</i><sub>2</sub>，即 <i>A</i><sub>2</sub><i>A</i><sub>3</sub> ⊥ <i>l</i><sub>2</sub>。不沿用 <i>k</i>，设</p>
+    <div class="f"><i>A</i><sub>2</sub><i>A</i><sub>3</sub>: <i>y</i> = <i>tx</i> + <i>m</i>（<i>t</i> ≠ 0）</div>
+    <p>则 <i>A</i><sub>2</sub><i>B</i><sub>2</sub>（即 <i>l</i><sub>2</sub>）过 <i>F</i>(1, 0)，斜率为 −<span class="frac"><span>1</span><span><i>t</i></span></span>：</p>
+    <div class="f"><i>l</i><sub>2</sub>: <i>y</i> = −<span class="frac"><span>1</span><span><i>t</i></span></span>(<i>x</i> − 1)</div>
+    <p>联立两条直线求 <i>A</i><sub>2</sub>：</p>
+    <div class="f"><i>A</i><sub>2</sub>(<span class="frac"><span>1 − <i>tm</i></span><span>1 + <i>t</i><sup>2</sup></span></span>, <span class="frac"><span><i>t</i> + <i>m</i></span><span>1 + <i>t</i><sup>2</sup></span></span>)</div>
+    <p><i>A</i><sub>2</sub> 在圆 <i>O</i>: <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = 4 上：</p>
+    <div class="f">(<span class="frac"><span>1 − <i>tm</i></span><span>1 + <i>t</i><sup>2</sup></span></span>)<sup>2</sup> + (<span class="frac"><span><i>t</i> + <i>m</i></span><span>1 + <i>t</i><sup>2</sup></span></span>)<sup>2</sup> = 4</div>
+    <div class="f">⇒ <span class="frac"><span>(1 − <i>tm</i>)<sup>2</sup> + (<i>t</i> + <i>m</i>)<sup>2</sup></span><span>(1 + <i>t</i><sup>2</sup>)<sup>2</sup></span></span> = 4</div>
+    <div class="f">⇒ <span class="frac"><span>(1 + <i>t</i><sup>2</sup>)(1 + <i>m</i><sup>2</sup>)</span><span>(1 + <i>t</i><sup>2</sup>)<sup>2</sup></span></span> = 4</div>
+    <div class="f">⇒ <span class="frac"><span>1 + <i>m</i><sup>2</sup></span><span>1 + <i>t</i><sup>2</sup></span></span> = 4</div>
+    <div class="f">⇒ <i>m</i><sup>2</sup> = 4<i>t</i><sup>2</sup> + 3</div>
+    <p>把 <i>A</i><sub>2</sub><i>A</i><sub>3</sub> 代入椭圆 <i>C</i>：</p>
+    <div class="f">3<i>x</i><sup>2</sup> + 4(<i>tx</i> + <i>m</i>)<sup>2</sup> = 12</div>
+    <div class="f">⇒ (3 + 4<i>t</i><sup>2</sup>)<i>x</i><sup>2</sup> + 8<i>tmx</i> + 4<i>m</i><sup>2</sup> − 12 = 0</div>
+    <div class="f">Δ′ = (8<i>tm</i>)<sup>2</sup> − 4(3 + 4<i>t</i><sup>2</sup>)(4<i>m</i><sup>2</sup> − 12)</div>
+    <div class="f">Δ′ = 16(12<i>t</i><sup>2</sup> − 3<i>m</i><sup>2</sup> + 9) = 48(3 + 4<i>t</i><sup>2</sup> − <i>m</i><sup>2</sup>)</div>
+    <div class="f">12<i>t</i><sup>2</sup> − 3<i>m</i><sup>2</sup> + 9 = 12<i>t</i><sup>2</sup> − 3(4<i>t</i><sup>2</sup> + 3) + 9 = 0</div>
+    <div class="f">∴ Δ′ = 0 ⇒ <i>A</i><sub>2</sub><i>A</i><sub>3</sub> 与 <i>C</i> 相切</div>
+    <div class="note"><b>与上一节的关系：</b>题解设斜率 <i>t</i>、截距 <i>m</i>，对应上一节的斜率 <i>n</i>、截距 <i>t</i>：<i>m</i><sup>2</sup> = 4<i>t</i><sup>2</sup> + 3 即上一节的 <i>t</i><sup>2</sup> = 3 + 4<i>n</i><sup>2</sup>，两法最后都是 Δ = 0。</div>
+    <div class="warn"><b>书写补充：</b>题解“由题意”略去了 <i>A</i><sub>2</sub><i>A</i><sub>3</sub> ⊥ <i>l</i><sub>2</sub> 的依据（直径所对圆周角为直角），答题时应写明。</div>
+    <div class="tip"><b>题解法的特点：</b>全程不用 ①、不用 <i>k</i>，只靠 <i>A</i><sub>2</sub><i>A</i><sub>3</sub> ⊥ <i>l</i><sub>2</sub> 与“<i>A</i><sub>2</sub> 在圆上”；几何上对应“焦点到椭圆切线的垂足在辅助圆 <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = 4 上”。</div>
+  </section>
+
+  <section class="card">
+    <h2>易错点</h2>
+    <ol class="mist">
+      <li>第（1）问平方去根号前要保留 4 − <i>x</i> ≥ 0；本题所得椭圆上 <i>x</i> ∈ [−2, 2]，自动相容，无增根。</li>
+      <li>第（2）① 两条弦的算法不同：椭圆弦关于 <i>O</i> 对称，用 2|<i>OA</i><sub>1</sub>|；圆的弦用半径 2 与弦心距 <i>d</i><sub>2</sub>：|<i>A</i><sub>2</sub><i>B</i><sub>2</sub>| = 2√(2<sup>2</sup> − <i>d</i><sub>2</sub><sup>2</sup>)。</li>
+      <li>第（2）② 上一节设 <i>A</i><sub>2</sub><i>A</i><sub>3</sub>: <i>y</i> = <i>nx</i> + <i>t</i>，斜率是 <i>n</i> = −√3/(2<i>k</i>)（带负号），<i>t</i> 是截距；题解法设 <i>y</i> = <i>tx</i> + <i>m</i>，<i>t</i> 变成斜率。</li>
+      <li><i>O</i> 到 <i>A</i><sub>2</sub><i>A</i><sub>3</sub> 的距离等于 <i>OA</i><sub>1</sub>，不能推出 <i>A</i><sub>2</sub><i>A</i><sub>3</sub> 过 <i>A</i><sub>1</sub>：<i>OA</i><sub>1</sub> 不垂直于 <i>A</i><sub>2</sub><i>A</i><sub>3</sub>（斜率积为 −√3/2 ≠ −1）。</li>
+    </ol>
+    <div class="mem"><b>一句话记忆：</b>直径 ⇒ 直角 ⇒ 半弦距离；联立椭圆 ⇒ Δ = 0 ⇒ 恒相切。</div>
+  </section>
+
+  <footer>个人学习笔记 · 纯静态页面 · 离线可读</footer>
+</div>
+<script>
+(function(){
+  var nav=document.querySelector('.toc'),n=0;if(!nav)return;
+  document.querySelectorAll('.card').forEach(function(c){
+    var h=c.querySelector('h2');if(!h)return;
+    var id='s'+(++n);c.id=id;
+    var a=document.createElement('a');
+    a.href='#'+id;a.textContent=h.textContent;
+    nav.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>

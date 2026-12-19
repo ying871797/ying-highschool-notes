@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>化工流程题 · 一图通笔记</title>
+<style>
+  :root{
+    --ink:#1f2933;
+    --sub:#5b6675;
+    --line:#e2e8f0;
+    --brand:#2f6fed;
+    --brand-soft:#eaf1ff;
+    --green:#0f9d58;
+    --green-soft:#e8f7ef;
+    --amber:#d98a00;
+    --amber-soft:#fff5e2;
+    --red:#d64545;
+    --red-soft:#fdecec;
+    --purple:#7a52cc;
+    --purple-soft:#f1ecff;
+    --teal:#0e8a8a;
+    --teal-soft:#e4f6f6;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#eef1f6;
+    color:var(--ink);
+    font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+    line-height:1.75;
+    font-size:16px;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:26px 18px 70px;}
+
+  /* 顶部标题 */
+  header.hero{
+    background:linear-gradient(135deg,#2f6fed 0%,#5b8def 55%,#7a52cc 100%);
+    color:#fff;
+    border-radius:18px;
+    padding:26px 30px;
+    box-shadow:0 10px 26px rgba(47,111,237,.28);
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute;right:-40px;top:-40px;width:180px;height:180px;
+    background:rgba(255,255,255,.12);border-radius:50%;
+  }
+  header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:1px;}
+  header.hero p{margin:0;opacity:.92;font-size:14px;}
+  .hero-actions{margin-top:14px;}
+  .btn{
+    display:inline-block;background:rgba(255,255,255,.18);color:#fff;
+    border:1px solid rgba(255,255,255,.5);border-radius:9px;
+    padding:6px 14px;font-size:13px;cursor:pointer;transition:.2s;
+  }
+  .btn:hover{background:rgba(255,255,255,.32);}
+
+  /* 标签页 */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 16px;}
+  .tab{
+    border:1px solid var(--line);background:#fff;color:var(--sub);
+    padding:9px 16px;border-radius:11px;cursor:pointer;font-size:15px;
+    font-weight:600;transition:.18s;user-select:none;
+  }
+  .tab:hover{border-color:#bcd0f7;color:var(--brand);}
+  .tab.active{
+    background:var(--brand);border-color:var(--brand);color:#fff;
+    box-shadow:0 6px 14px rgba(47,111,237,.28);
+  }
+  .panel{display:none;animation:fade .28s ease;}
+  .panel.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  /* 卡片 */
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;margin-bottom:16px;
+    box-shadow:0 2px 8px rgba(31,41,51,.04);
+  }
+  .card > h2{
+    margin:0 0 12px;font-size:18px;display:flex;align-items:center;gap:9px;
+    padding-bottom:9px;border-bottom:2px dashed var(--line);
+  }
+  .card > h2 .dot{width:10px;height:10px;border-radius:50%;background:var(--brand);flex:0 0 auto;}
+  h3.sec{
+    font-size:16px;margin:16px 0 8px;color:var(--brand);
+    display:flex;align-items:center;gap:8px;
+  }
+  h3.sec .badge{
+    background:var(--brand-soft);color:var(--brand);
+    font-size:13px;padding:1px 9px;border-radius:7px;font-weight:700;
+  }
+  h3.sec.green{color:var(--green);} h3.sec.green .badge{background:var(--green-soft);color:var(--green);}
+  h3.sec.amber{color:var(--amber);} h3.sec.amber .badge{background:var(--amber-soft);color:var(--amber);}
+  h3.sec.purple{color:var(--purple);} h3.sec.purple .badge{background:var(--purple-soft);color:var(--purple);}
+  h3.sec.teal{color:var(--teal);} h3.sec.teal .badge{background:var(--teal-soft);color:var(--teal);}
+
+  /* 列表 */
+  ul.clean{list-style:none;padding-left:0;margin:6px 0;}
+  ul.clean > li{position:relative;padding:3px 0 3px 24px;}
+  ul.clean > li::before{
+    content:"›";position:absolute;left:6px;top:2px;color:var(--brand);font-weight:800;
+  }
+  ul.num{list-style:none;padding-left:0;margin:6px 0;counter-reset:n;}
+  ul.num > li{position:relative;padding:3px 0 3px 30px;}
+  ul.num > li::before{
+    counter-increment:n;content:counter(n);
+    position:absolute;left:0;top:5px;width:20px;height:20px;
+    background:var(--brand-soft);color:var(--brand);border-radius:6px;
+    font-size:12px;font-weight:700;text-align:center;line-height:20px;
+  }
+  .key{color:var(--red);font-weight:700;}
+  .hl{background:linear-gradient(transparent 62%,#ffe58a 62%);font-weight:600;}
+  .muted{color:var(--sub);font-size:14px;}
+
+  /* 流程图 */
+  .flow{
+    display:flex;align-items:center;flex-wrap:wrap;gap:0;
+    background:#f8fafc;border:1px dashed #cdd8e6;border-radius:12px;
+    padding:16px 14px;margin:8px 0 4px;
+  }
+  .flow .node{
+    background:#fff;border:1.5px solid var(--brand);color:var(--brand);
+    border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px;white-space:nowrap;
+  }
+  .flow .node.alt{border-color:var(--green);color:var(--green);}
+  .flow .node.end{border-color:var(--red);color:var(--red);}
+  .flow .arrow{
+    display:flex;flex-direction:column;align-items:center;color:var(--sub);
+    font-size:12px;padding:0 6px;min-width:64px;
+  }
+  .flow .arrow .label{
+    background:var(--amber-soft);color:var(--amber);border-radius:6px;
+    padding:1px 6px;font-weight:700;font-size:12px;margin-bottom:2px;white-space:nowrap;
+  }
+  .flow .arrow .tri{color:var(--sub);font-size:14px;line-height:1;}
+
+  /* 表格 */
+  table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px;}
+  th,td{border:1px solid var(--line);padding:8px 12px;text-align:center;}
+  th{background:#f2f6ff;color:var(--brand);font-weight:700;}
+  td.left{text-align:left;}
+  tr:nth-child(even) td{background:#fafbfd;}
+
+  /* 提示框 */
+  .note{
+    border-left:4px solid var(--amber);background:var(--amber-soft);
+    padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0;font-size:14.5px;
+  }
+  .note.green{border-color:var(--green);background:var(--green-soft);}
+  .note.purple{border-color:var(--purple);background:var(--purple-soft);}
+  .note.teal{border-color:var(--teal);background:var(--teal-soft);}
+  .note b{color:inherit;}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr;}}
+
+  .subcard{background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:12px 15px;}
+  .subcard h4{margin:0 0 6px;font-size:15px;}
+  .subcard.s{border-left:4px solid var(--purple);}
+  .subcard.aq{border-left:4px solid var(--teal);}
+
+  .formula{font-family:"Cambria Math","Times New Roman",serif;font-size:16px;}
+  .chain{font-family:"Cambria Math","Times New Roman",serif;font-size:16px;background:#fff;border:1px dashed #cdd8e6;border-radius:9px;padding:9px 13px;display:inline-block;}
+
+  footer.foot{text-align:center;color:var(--sub);font-size:13px;margin-top:26px;}
+
+  @media print{
+    body{background:#fff;font-size:14px;}
+    .tabs,.hero-actions{display:none;}
+    .panel{display:block !important;page-break-inside:avoid;}
+    .panel::before{content:attr(data-title);display:block;font-size:19px;font-weight:700;color:var(--brand);margin:18px 0 8px;border-bottom:2px solid var(--brand);padding-bottom:4px;}
+    header.hero{background:#2f6fed !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .card{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>化工流程题 · 一图通笔记</h1>
+    <p>整理自 B 站视频《一张图用可视化教你做化工流程题，邪修就是快》· UP 主：大肥鱼数理 · 6 分 50 秒</p>
+    <div class="hero-actions">
+      <button class="btn" onclick="window.print()">🖨 打印 / 另存为 PDF</button>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="t1">① 总览 · 读图三线</div>
+    <div class="tab" data-tab="t2">② 预处理 · 浸出率曲线</div>
+    <div class="tab" data-tab="t3">③ 除杂 · 调 pH 与秒算</div>
+    <div class="tab" data-tab="t4">④ 陌生方程式 · 四步配平</div>
+    <div class="tab" data-tab="t5">⑤ 分离提纯 · 计算易错</div>
+  </div>
+
+  <!-- ============ 第 1 页 ============ -->
+  <section class="panel active" id="t1" data-title="① 总览 · 读图三线">
+
+    <div class="card">
+      <h2><span class="dot"></span>一、核心思路：一条“分拣流水线”</h2>
+      <div class="note">
+        <b>速记：</b>原料是混在一起的元素，产品只要其中一种。每个方框只做一件事——<span class="hl">把要的留下，把不要的踢出去</span>。
+      </div>
+      <div class="flow">
+        <div class="node">原料</div>
+        <div class="arrow"><span class="label">预处理</span><span class="tri">▶</span></div>
+        <div class="node alt">浸出液 / 滤渣</div>
+        <div class="arrow"><span class="label">除杂</span><span class="tri">▶</span></div>
+        <div class="node alt">净化液</div>
+        <div class="arrow"><span class="label">分离提纯</span><span class="tri">▶</span></div>
+        <div class="node end">产品</div>
+      </div>
+      <p class="muted" style="margin:10px 0 0;">
+        预处理 = 粉碎、焙烧、浸出；除杂 = 氧化、调 pH、沉淀；分离提纯 = 结晶、洗涤、检验。
+      </p>
+      <div class="note green">
+        <b>做题先问三个问题：</b>① 目标元素是谁？　② 杂质从哪里离开？　③ 每一个方块拿走了什么？
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>二、读图：先看两头，再画三条线</h2>
+      <p style="margin:4px 0;">
+        拿到流程图，别从左往右一个框一个框地抠。先看 <b>两头</b>：原料里有哪些元素，产品里只剩哪一种；两头一比，中间要去掉什么就清楚了。
+      </p>
+      <table>
+        <tr><th>线</th><th>追什么</th><th>怎么画</th></tr>
+        <tr>
+          <td><b>主线</b></td>
+          <td>目标元素</td>
+          <td class="left">从哪个框进、从哪个框出、变成了什么形态</td>
+        </tr>
+        <tr>
+          <td><b>支线</b></td>
+          <td>杂质</td>
+          <td class="left">每个滤渣、每份废液，都是杂质“下车的站台”</td>
+        </tr>
+        <tr>
+          <td><b>回线</b></td>
+          <td>循环物质</td>
+          <td class="left">前加后生、可循环利用的箭头</td>
+        </tr>
+      </table>
+      <div class="note purple">
+        三条线画完，整张图就从一团乱麻，变成了一张 <b>路线图</b>。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 第 2 页 ============ -->
+  <section class="panel" id="t2" data-title="② 预处理 · 浸出率曲线">
+
+    <div class="card">
+      <h2><span class="dot"></span>一、预处理：流水线的入口</h2>
+      <table>
+        <tr><th>操作</th><th>答题要点</th></tr>
+        <tr>
+          <td><b>粉碎、研磨</b></td>
+          <td class="left">增大接触面积，加快反应速率，提高 <span class="hl">浸出率</span></td>
+        </tr>
+        <tr>
+          <td><b>焙烧</b></td>
+          <td class="left">① 除去有机物和碳；② 把硫化物转化为氧化物；③ 改变矿物结构，使其更易溶解</td>
+        </tr>
+        <tr>
+          <td><b>酸浸、碱浸</b></td>
+          <td class="left">酸溶金属氧化物；碱溶两性物质（Al<sub>2</sub>O<sub>3</sub>、SiO<sub>2</sub>）</td>
+        </tr>
+      </table>
+      <div class="note">
+        <b>酸浸后滤渣高频答案：</b>SiO<sub>2</sub>、CaSO<sub>4</sub>、PbSO<sub>4</sub>。
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>二、浸出率随温度变化曲线</h2>
+      <p style="margin:4px 0;">
+        曲线 <b>先上升，后下降</b>：
+      </p>
+      <ul class="clean">
+        <li><b>上升段</b>：温度升高，反应速率加快。</li>
+        <li><b>下降段</b>：过了某个温度反而下降，一定是某种物质受热出了问题。</li>
+      </ul>
+      <div class="note">
+        <b>下降段高频原因：</b>H<sub>2</sub>O<sub>2</sub> 分解；盐酸或硝酸挥发；氨水挥发；NH<sub>4</sub>HCO<sub>3</sub> 分解。
+      </div>
+      <h3 class="sec amber"><span class="badge">模板</span>控温类问题固定打法</h3>
+      <table>
+        <tr><th>问题</th><th>固定打法</th></tr>
+        <tr>
+          <td>温度太低</td>
+          <td class="left">反应速率慢</td>
+        </tr>
+        <tr>
+          <td>温度太高</td>
+          <td class="left">某种物质分解或挥发</td>
+        </tr>
+        <tr>
+          <td>提高浸出速率</td>
+          <td class="left">粉碎、升温、搅拌、适当增大酸的浓度</td>
+        </tr>
+        <tr>
+          <td>提高浸出率</td>
+          <td class="left">延长浸出时间、浸取 2~3 次</td>
+        </tr>
+      </table>
+      <div class="note teal">
+        <b>易混提醒：</b>“加快反应速率” ≠ “提高浸出率”，答题时别打混。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 第 3 页 ============ -->
+  <section class="panel" id="t3" data-title="③ 除杂 · 调 pH 与秒算">
+
+    <div class="card">
+      <h2><span class="dot"></span>一、除杂核心：调节 pH 生成氢氧化物沉淀</h2>
+      <p style="margin:4px 0;">
+        最常见的手段是 <b>调节 pH</b>，让杂质离子变成氢氧化物沉淀，目标离子留在溶液里。
+      </p>
+      <table>
+        <tr><th>离子</th><th>沉淀 pH 节点</th><th>结论</th></tr>
+        <tr>
+          <td>Fe<sup>3+</sup></td>
+          <td>约 pH 3 沉淀完全</td>
+          <td class="left">先沉淀，易与 Cu<sup>2+</sup> 分开</td>
+        </tr>
+        <tr>
+          <td>Cu<sup>2+</sup></td>
+          <td>约 pH 4.7 开始沉淀</td>
+          <td class="left">目标离子留在溶液中</td>
+        </tr>
+        <tr>
+          <td>Fe<sup>2+</sup></td>
+          <td>约 pH 9.6 才沉淀完全</td>
+          <td class="left">太晚，Cu<sup>2+</sup> 早就沉光了</td>
+        </tr>
+      </table>
+      <div class="note">
+        <b>溶液中有 Fe<sup>2+</sup> 时：</b>第一步一定是先把它氧化成 Fe<sup>3+</sup>。首选氧化剂是 <b>H<sub>2</sub>O<sub>2</sub></b>——还原产物是水，不引入新杂质。
+      </div>
+
+      <h3 class="sec purple"><span class="badge">选</span>调 pH 试剂怎么选</h3>
+      <table>
+        <tr><th>试剂类型</th><th>举例（以提铜为例）</th><th>原因</th></tr>
+        <tr>
+          <td>目标金属的氧化物</td>
+          <td>CuO</td>
+          <td class="left" rowspan="3">消耗 H<sup>+</sup>，过量的部分可直接过滤除去，不引入新杂质</td>
+        </tr>
+        <tr>
+          <td>目标金属的氢氧化物</td>
+          <td>Cu(OH)<sub>2</sub></td>
+        </tr>
+        <tr>
+          <td>目标金属的碳酸盐</td>
+          <td>碱式碳酸铜</td>
+        </tr>
+      </table>
+
+      <div class="note purple">
+        <b>其他沉淀剂：</b>加 NaF，把 Ca<sup>2+</sup>、Mg<sup>2+</sup> 变成 CaF<sub>2</sub>、MgF<sub>2</sub> 沉淀除去。
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>二、秒算：沉淀完全时的 pH</h2>
+      <p style="margin:4px 0;">
+        沉淀完全的标准：离子浓度降到 <b>10<sup>−5</sup> mol/L</b>。
+      </p>
+      <div class="note teal" style="text-align:center;">
+        <span class="chain">pH = 14 + (lg K<sub>sp</sub> − lg c) ÷ n</span>
+        <span class="muted" style="display:block;margin-top:6px;">c 为离子浓度，n 为离子电荷数</span>
+      </div>
+      <ul class="clean">
+        <li><b>例：</b>Fe(OH)<sub>3</sub> 的 K<sub>sp</sub> 取 10<sup>−38</sup>，c = 10<sup>−5</sup> mol/L，n = 3。</li>
+        <li>pH = 14 + [(−38) − (−5)] ÷ 3 = 14 − 11 = <b>3</b>。</li>
+      </ul>
+      <div class="note green">
+        <b>技巧：</b>不用开立方，一步口算；先写溶度积表达式，再代入数据。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 第 4 页 ============ -->
+  <section class="panel" id="t4" data-title="④ 陌生方程式 · 四步配平">
+
+    <div class="card">
+      <h2><span class="dot"></span>一、陌生方程式配平四步法</h2>
+      <ul class="num">
+        <li><b>找变价：</b>看前后谁化合价变了，写出氧化剂、还原剂及各自的产物。</li>
+        <li><b>电子守恒：</b>配好这四种物质的系数（得失电子取最小公倍数）。</li>
+        <li><b>看环境补电荷：</b>酸性补 H<sup>+</sup>，碱性补 OH<sup>−</sup>。</li>
+        <li><b>用水配平：</b>用 H<sub>2</sub>O 配平氢和氧。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>二、例题：碱性条件下 ClO<sup>−</sup> 氧化 Fe(OH)<sub>3</sub></h2>
+      <ul class="clean">
+        <li>Fe：+3 → +6，失去 3e<sup>−</sup>；Cl：+1 → −1，得到 2e<sup>−</sup>。</li>
+        <li>最小公倍数是 6 → <b>Fe 配 2，Cl 配 3</b>。</li>
+        <li>左边电荷为 −3，右边电荷为 −7 → 碱性环境左边补 <b>4 个 OH<sup>−</sup></b>，右边补 <b>5 个 H<sub>2</sub>O</b>。</li>
+      </ul>
+      <div class="note teal" style="text-align:center;">
+        <span class="chain">2Fe(OH)<sub>3</sub> + 3ClO<sup>−</sup> + 4OH<sup>−</sup> ══ 2FeO<sub>4</sub><sup>2−</sup> + 3Cl<sup>−</sup> + 5H<sub>2</sub>O</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>三、非氧化还原高频：NH<sub>4</sub>HCO<sub>3</sub> 沉淀金属离子</h2>
+      <div class="note">
+        <b>口诀：</b>两个碳酸氢根，一个进沉淀，一个变 CO<sub>2</sub> 和水。
+      </div>
+      <div class="note teal" style="text-align:center;">
+        <span class="chain">Mn<sup>2+</sup> + 2HCO<sub>3</sub><sup>−</sup> ══ MnCO<sub>3</sub>↓ + CO<sub>2</sub>↑ + H<sub>2</sub>O</span>
+      </div>
+      <ul class="clean">
+        <li>检查电荷守恒：左边 +2 − 2 = 0，右边 0。</li>
+        <li>检查 H、O 守恒：左右各 2 个 H、6 个 O。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 第 5 页 ============ -->
+  <section class="panel" id="t5" data-title="⑤ 分离提纯 · 计算易错">
+
+    <div class="card">
+      <h2><span class="dot"></span>一、结晶方式看溶解度曲线</h2>
+      <table>
+        <tr><th>曲线形状</th><th>代表</th><th>操作</th></tr>
+        <tr>
+          <td>陡：随温度变化大</td>
+          <td>KNO<sub>3</sub></td>
+          <td class="left">蒸发浓缩、冷却结晶、过滤、洗涤、干燥</td>
+        </tr>
+        <tr>
+          <td>平：随温度变化小</td>
+          <td>NaCl</td>
+          <td class="left">蒸发结晶</td>
+        </tr>
+        <tr>
+          <td>要平的，杂质是陡的</td>
+          <td>—</td>
+          <td class="left">蒸发结晶、趁热过滤</td>
+        </tr>
+      </table>
+      <div class="note">
+        <b>趁热过滤：</b>让杂质留在热溶液里，不跟着析出。
+      </div>
+      <div class="note purple">
+        <b>易水解的盐：</b>由 MgCl<sub>2</sub>·6H<sub>2</sub>O 制无水 MgCl<sub>2</sub> 不能直接加热，要在 <b>HCl 气流中加热</b>，目的是抑制 Mg<sup>2+</sup> 水解。
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>二、洗涤与检验</h2>
+      <table>
+        <tr><th>洗涤液</th><th>作用</th></tr>
+        <tr>
+          <td><b>冰水</b></td>
+          <td class="left">减少晶体的溶解损失</td>
+        </tr>
+        <tr>
+          <td><b>乙醇</b></td>
+          <td class="left">减少溶解损失；乙醇易挥发，便于干燥</td>
+        </tr>
+      </table>
+      <div class="note green">
+        <b>检验是否洗净：</b>取最后一次洗涤液，加试剂检验残留离子；没有明显现象，就说明洗干净了。
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>三、计算：关系式法</h2>
+      <p style="margin:4px 0;">多步反应不用一步步算，只找 <b>头</b> 和 <b>尾</b> 的比例。</p>
+      <h3 class="sec teal"><span class="badge">例</span>碘量法测 Cu<sup>2+</sup></h3>
+      <div class="note teal">
+        <span class="chain">2Cu<sup>2+</sup> ~ I<sub>2</sub> ~ 2S<sub>2</sub>O<sub>3</sub><sup>2−</sup></span>
+        <span class="muted" style="display:block;margin-top:6px;">中间产物 I<sub>2</sub> 直接消掉 → n(Cu<sup>2+</sup>) : n(S<sub>2</sub>O<sub>3</sub><sup>2−</sup>) = 1 : 1</span>
+      </div>
+      <ul class="clean">
+        <li>消耗 0.1 mol/L Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> 溶液 20 mL。</li>
+        <li>n(Cu<sup>2+</sup>) = 0.1 × 0.020 = 0.002 mol。</li>
+        <li>m(Cu) = 0.002 × 64 = 0.128 g；再除以样品质量，纯度直接出来。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>四、三个最易丢分的细节</h2>
+      <ul class="num">
+        <li>加快反应速率 ≠ 提高浸出率，别打混。</li>
+        <li>调节 pH 的试剂不能引入新杂质。</li>
+        <li>写方程式：酸性环境里不能出现 OH<sup>−</sup>，碱性环境里不能出现 H<sup>+</sup>。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>五、结尾思考题</h2>
+      <div class="note">
+        一种废渣主要含 CuO，还有少量 FeO、Fe<sub>2</sub>O<sub>3</sub> 和 SiO<sub>2</sub>。用它制备无水 CuSO<sub>4</sub>，最少需要哪几步？每一步的滤渣分别是什么？
+      </div>
+      <p class="muted" style="margin:6px 0 0;">提示：按“氧化 → 调 pH 除铁 → 过滤 → 结晶”的顺序思考。</p>
+    </div>
+  </section>
+
+  <footer class="foot">化工流程题一图通笔记 · 整理自 B 站视频（大肥鱼数理）· 纯静态单文件</footer>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.tab).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }));
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>双曲线切点弦与定值 · 数学</title>
+<style>
+:root{--ink:#22262b;--sub:#5c6570;--line:#e3e0d8;--bg:#fbfaf6;--acc:#4067c4;--soft:#eaf0fb;--fbg:#f7f4ea;--warn:#c2703a;--warnbg:#fbeee4;--blue:#4067c4;--bsoft:#eaf0fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline}
+sup{top:-.42em}
+sub{bottom:-.2em}
+html{scroll-behavior:smooth}
+a{color:var(--acc)}
+.w{max-width:780px;margin:0 auto;padding:22px 20px 56px;counter-reset:sec}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--acc);padding-bottom:8px}
+.bar h1{margin:0;font-size:22px;flex:1;line-height:1.45;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;font-weight:700}
+.tag{font-size:12px;background:var(--soft);color:var(--acc);border-radius:99px;padding:1px 10px;font-family:system-ui,sans-serif}
+.toc{position:sticky;top:0;z-index:9;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:4px 0;background:var(--bg)}
+.toc:empty{display:none}
+.toc a{flex:none;font-size:13px;color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:#fff}
+.toc a:hover{color:var(--acc);border-color:var(--acc)}
+.ans{display:flex;gap:14px;align-items:center;background:var(--soft);border-left:5px solid var(--acc);border-radius:6px;padding:12px 16px;margin:14px 0}
+.ans b{font-size:21px;color:var(--acc);white-space:nowrap}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:14px 0;counter-increment:sec}
+.card h2{margin:0 0 10px;font-size:17.5px;color:var(--acc);font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;font-weight:700}
+.card h2::before{content:counter(sec) ". ";opacity:.55;font-family:Georgia,serif}
+.card{scroll-margin-top:56px}
+.f{background:var(--fbg);border-left:3px solid #ddd5c2;border-radius:0 6px 6px 0;padding:10px 14px;margin:10px 0;text-align:center;font-family:"Cambria Math",Cambria,"Times New Roman",Georgia,serif;font-size:17.5px;line-height:1.85;overflow-x:auto}
+.f .frac{font-size:.92em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.88em;line-height:1.1;margin:0 .2em}
+.frac>span:first-child{border-bottom:1.3px solid currentColor;padding:0 .25em .04em}
+.frac>span+span{padding:.04em .25em 0}
+math{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:1.05em}
+math[display=block]{display:block;margin:10px auto;overflow-x:auto}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sub{color:var(--sub);font-size:13.5px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--fbg)}
+.note,.warn,.tip{border-left:4px solid var(--acc);background:var(--soft);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:15px}
+.warn{border-color:var(--warn);background:var(--warnbg)}
+.tip{border-color:var(--blue);background:var(--bsoft)}
+details{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;color:var(--acc)}
+.ok{color:#1d7a4f;font-weight:700}.no{color:#b4453c;font-weight:700}
+.steps{margin:8px 0;padding-left:1.2em}
+.steps li{margin:6px 0}
+.mist{list-style:none;padding:0;margin:8px 0;counter-reset:mk}
+.mist li{position:relative;padding:7px 0 7px 34px;border-bottom:1px dashed #ece8de}
+.mist li:last-child{border-bottom:0}
+.mist li::before{counter-increment:mk;content:counter(mk);position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:50%;background:var(--warnbg);color:var(--warn);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif}
+.opts{list-style:none;padding:0;margin:8px 0}
+.opts li{padding:7px 0;border-bottom:1px dashed #ece8de}
+.opts li:last-child{border-bottom:0}
+.opts b{display:inline-block;min-width:2.8em;padding-right:.2em}
+.mem{background:var(--soft);border-left:4px solid var(--acc);border-radius:6px;color:var(--ink);padding:12px 16px;margin:14px 0;font-size:15px}
+.mem b{color:var(--acc)}
+.demo{background:#fcfbf7;border:1px dashed var(--line);border-radius:9px;padding:10px 14px;margin:10px 0}
+.ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.ctrl input[type=range]{flex:1;min-width:140px;accent-color:var(--acc)}
+.ctrl output{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:15px}
+figure{margin:14px 0;text-align:center}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+footer{margin-top:24px;text-align:center;font-size:12.5px;color:#9a9587}
+@media(min-width:1240px){
+.toc{position:fixed;left:calc(50% - 610px);top:96px;width:150px;display:block;background:none;padding:0;overflow:auto;max-height:80vh}
+.toc a{display:block;border:0;border-left:2px solid var(--line);border-radius:0;background:none;padding:4px 10px;margin:2px 0;white-space:normal}
+.toc a:hover{border-left-color:var(--acc)}
+.card{scroll-margin-top:14px}
+}
+@media(max-width:640px){.g2{grid-template-columns:1fr}body{font-size:16px}.w{padding:16px 14px 48px}.card{padding:14px 15px}}
+@media print{
+@page{margin:18mm}
+body{background:#fff;font-size:11.5pt}
+.card{break-inside:avoid;border-color:#ddd}
+.w{max-width:none;padding:0}
+.ctrl,.toc{display:none}
+.f{background:#fff;border-left:1px solid #ccc}
+.mem{background:#fff;border:1px solid #ccc;border-left:4px solid #4067c4;color:#000}
+footer{display:none}
+}
+
+</style>
+</head>
+<body>
+<div class="w">
+
+  <div class="bar"><h1>双曲线切点弦与定值 · 第 18 题</h1><span class="tag">数学 · 解析几何</span></div>
+
+  <nav class="toc"></nav>
+
+  <section class="card">
+    <h2>题干</h2>
+    <p><b>18.</b>（17 分）已知双曲线 <i>C</i>: <span class="frac"><span><i>x</i><sup>2</sup></span><span><i>a</i><sup>2</sup></span></span> − <span class="frac"><span><i>y</i><sup>2</sup></span><span><i>b</i><sup>2</sup></span></span> = 1（<i>a</i> &gt; 0，<i>b</i> &gt; 0）的离心率为 <span class="frac"><span>√6</span><span>2</span></span>，其焦点到渐近线的距离为 1，点 <i>P</i>(<i>x</i><sub>0</sub>, <i>y</i><sub>0</sub>) 为圆 <i>O</i>: <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = 1 上一动点。</p>
+    <p>（1）求双曲线 <i>C</i> 的标准方程。</p>
+    <p>（2）若过点 <i>P</i> 可以作双曲线 <i>C</i> 的两条切线 <i>l</i><sub>1</sub>, <i>l</i><sub>2</sub>，且切点分别为 <i>A</i>, <i>B</i>。（提示：<i>AB</i> 被称为切点弦，切点弦 <i>AB</i> 所在直线的方程为 <span class="frac"><span><i>x</i><sub>0</sub><i>x</i></span><span><i>a</i><sup>2</sup></span></span> − <span class="frac"><span><i>y</i><sub>0</sub><i>y</i></span><span><i>b</i><sup>2</sup></span></span> = 1）</p>
+    <p>①设直线 <i>l</i><sub>1</sub>, <i>l</i><sub>2</sub> 的斜率分别为 <i>k</i><sub>1</sub>, <i>k</i><sub>2</sub>，求 <i>k</i><sub>1</sub>·<i>k</i><sub>2</sub> 的值。</p>
+    <p>②设直线 <i>l</i><sub>1</sub>, <i>l</i><sub>2</sub> 分别交圆 <i>O</i> 于点 <i>M</i>, <i>N</i>，试探究 <span class="frac"><span>|<i>PA</i>|·|<i>PN</i>|</span><span>|<i>PB</i>|·|<i>PM</i>|</span></span> 是否为定值？若是，请求出这个定值；若不是，请说明理由。</p>
+  </section>
+
+  <div class="ans"><b>（1）</b><div><i>C</i>: <span class="frac"><span><i>x</i><sup>2</sup></span><span>2</span></span> − <i>y</i><sup>2</sup> = 1</div></div>
+  <div class="ans"><b>（2）</b><div>① <i>k</i><sub>1</sub><i>k</i><sub>2</sub> = −1；② 是定值，值为 1</div></div>
+
+  <section class="card">
+    <h2>（1）用离心率与焦点距离定 <i>a</i>、<i>b</i></h2>
+    <p>渐近线 <i>bx</i> − <i>ay</i> = 0；焦点 (±<i>c</i>, 0)，<i>c</i><sup>2</sup> = <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>。</p>
+    <div class="f"><i>e</i> = <span class="frac"><span><i>c</i></span><span><i>a</i></span></span> = <span class="frac"><span>√6</span><span>2</span></span> ⇒ <i>c</i><sup>2</sup> = <span class="frac"><span>3</span><span>2</span></span><i>a</i><sup>2</sup> ⇒ <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup> − <i>a</i><sup>2</sup> = <span class="frac"><span><i>a</i><sup>2</sup></span><span>2</span></span></div>
+    <div class="f"><i>d</i> = <span class="frac"><span>|<i>bc</i>|</span><span>√(<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>)</span></span> = <span class="frac"><span><i>bc</i></span><span><i>c</i></span></span> = <i>b</i> = 1</div>
+    <div class="f">∴ <i>b</i><sup>2</sup> = 1，<i>a</i><sup>2</sup> = 2，<i>C</i>: <span class="frac"><span><i>x</i><sup>2</sup></span><span>2</span></span> − <i>y</i><sup>2</sup> = 1</div>
+    <div class="note"><b>结论可直接记：</b>焦点到渐近线的距离恒等于 <i>b</i>，与 <i>a</i> 无关。</div>
+  </section>
+
+  <section class="card">
+    <h2>（2）① 相切条件与过点条件联立</h2>
+    <p class="sub"><i>P</i> 在单位圆上 ⇒ |<i>x</i><sub>0</sub>| ≤ 1 &lt; √2 ⇒ 切线不垂直于 <i>x</i> 轴，可设 <i>l</i>: <i>y</i> = <i>kx</i> + <i>m</i>。</p>
+    <p>相切 ⇔ 联立后 Δ = 0：</p>
+    <details>
+      <summary>相切条件 <i>m</i><sup>2</sup> = 2<i>k</i><sup>2</sup> − 1 的推导</summary>
+      <div class="f"><span class="frac"><span><i>x</i><sup>2</sup></span><span>2</span></span> − (<i>kx</i> + <i>m</i>)<sup>2</sup> = 1 ⇔ (1 − 2<i>k</i><sup>2</sup>)<i>x</i><sup>2</sup> − 4<i>kmx</i> − 2(<i>m</i><sup>2</sup> + 1) = 0</div>
+      <div class="f">Δ = 8(<i>m</i><sup>2</sup> + 1 − 2<i>k</i><sup>2</sup>) = 0 ⇔ <i>m</i><sup>2</sup> = 2<i>k</i><sup>2</sup> − 1</div>
+      <div class="sub">|<i>k</i>| &gt; 1/√2 时才是真切线；|<i>k</i>| = 1/√2 ⇔ <i>m</i> = 0，此时 <i>y</i> = <i>kx</i> 为渐近线。</div>
+    </details>
+    <p>过 <i>P</i> ⇒ <i>m</i> = <i>y</i><sub>0</sub> − <i>kx</i><sub>0</sub>：</p>
+    <div class="f">(<i>y</i><sub>0</sub> − <i>kx</i><sub>0</sub>)<sup>2</sup> = 2<i>k</i><sup>2</sup> − 1</div>
+    <div class="f">⇔ (2 − <i>x</i><sub>0</sub><sup>2</sup>)<i>k</i><sup>2</sup> + 2<i>x</i><sub>0</sub><i>y</i><sub>0</sub><i>k</i> − (1 + <i>y</i><sub>0</sub><sup>2</sup>) = 0</div>
+    <div class="f"><i>x</i><sub>0</sub><sup>2</sup> + <i>y</i><sub>0</sub><sup>2</sup> = 1 ⇒ (1 + <i>y</i><sub>0</sub><sup>2</sup>)<i>k</i><sup>2</sup> + 2<i>x</i><sub>0</sub><i>y</i><sub>0</sub><i>k</i> − (1 + <i>y</i><sub>0</sub><sup>2</sup>) = 0</div>
+    <div class="f">∴ <i>k</i><sub>1</sub><i>k</i><sub>2</sub> = −<span class="frac"><span>1 + <i>y</i><sub>0</sub><sup>2</sup></span><span>1 + <i>y</i><sub>0</sub><sup>2</sup></span></span> = −1，<i>k</i><sub>1</sub> + <i>k</i><sub>2</sub> = −<span class="frac"><span>2<i>x</i><sub>0</sub><i>y</i><sub>0</sub></span><span>1 + <i>y</i><sub>0</sub><sup>2</sup></span></span></div>
+    <div class="tip"><b>几何含义：</b><i>k</i><sub>1</sub><i>k</i><sub>2</sub> = −1 ⇔ <i>l</i><sub>1</sub> ⊥ <i>l</i><sub>2</sub>，即 <i>PA</i> ⊥ <i>PB</i>，这是 ② 的入口。</div>
+  </section>
+
+  <section class="card">
+    <h2>（2）② 代数解（一）：两个长度都用斜率表示</h2>
+    <p>记 <i>m</i> = <i>y</i><sub>0</sub> − <i>kx</i><sub>0</sub>，有 <i>m</i><sup>2</sup> = 2<i>k</i><sup>2</sup> − 1。</p>
+    <p><b>弦长 |<i>PM</i>|</b>　取 <i>l</i> 的单位方向向量 <i>u</i> = (1, <i>k</i>)/√(1 + <i>k</i><sup>2</sup>)，<i>l</i> 上的点 <i>Q</i> = <i>P</i> + <i>t</i><i>u</i>：</p>
+    <div class="f">|<i>P</i> + <i>tu</i>|<sup>2</sup> = 1 + <span class="frac"><span>2<i>t</i>(<i>x</i><sub>0</sub> + <i>ky</i><sub>0</sub>)</span><span>√(1 + <i>k</i><sup>2</sup>)</span></span> + <i>t</i><sup>2</sup> = 1</div>
+    <div class="f">⇔ <i>t</i>[<i>t</i> + <span class="frac"><span>2(<i>x</i><sub>0</sub> + <i>ky</i><sub>0</sub>)</span><span>√(1 + <i>k</i><sup>2</sup>)</span></span>] = 0</div>
+    <div class="f">∴ |<i>PM</i>| = <span class="frac"><span>2|<i>x</i><sub>0</sub> + <i>ky</i><sub>0</sub>|</span><span>√(1 + <i>k</i><sup>2</sup>)</span></span></div>
+    <p><b>切线段 |<i>PA</i>|</b>　切线 <i>y</i> = <i>kx</i> + <i>m</i> 与 <i>C</i> 切于 <i>A</i>(<i>x</i><sub>A</sub>, <i>y</i><sub>A</sub>)，由 <span class="frac"><span><i>x</i><sub>A</sub><i>x</i></span><span>2</span></span> − <i>y</i><sub>A</sub><i>y</i> = 1 对比：</p>
+    <div class="f"><i>k</i> = <span class="frac"><span><i>x</i><sub>A</sub></span><span>2<i>y</i><sub>A</sub></span></span>，<i>m</i> = −<span class="frac"><span>1</span><span><i>y</i><sub>A</sub></span></span> ⇒ <i>A</i>(−<span class="frac"><span>2<i>k</i></span><span><i>m</i></span></span>, −<span class="frac"><span>1</span><span><i>m</i></span></span>)</div>
+    <div class="f">|<i>PA</i>|<sup>2</sup> = (<i>x</i><sub>A</sub> − <i>x</i><sub>0</sub>)<sup>2</sup>(1 + <i>k</i><sup>2</sup>) = <span class="frac"><span>(2<i>k</i> + <i>mx</i><sub>0</sub>)<sup>2</sup>(1 + <i>k</i><sup>2</sup>)</span><span><i>m</i><sup>2</sup></span></span></div>
+    <div class="sub">验证 <i>A</i> 在 <i>C</i> 上：<span class="frac"><span><i>x</i><sub>A</sub><sup>2</sup></span><span>2</span></span> − <i>y</i><sub>A</sub><sup>2</sup> = <span class="frac"><span>2<i>k</i><sup>2</sup> − 1</span><span><i>m</i><sup>2</sup></span></span> = 1。</div>
+    <p>由 ① 的二次方程 <i>2x</i><sub>0</sub><i>y</i><sub>0</sub><i>k</i> = (1 + <i>y</i><sub>0</sub><sup>2</sup>)(1 − <i>k</i><sup>2</sup>)：</p>
+    <div class="f">(<i>x</i><sub>0</sub> + <i>ky</i><sub>0</sub>)<sup>2</sup> = <i>x</i><sub>0</sub><sup>2</sup> + (1 + <i>y</i><sub>0</sub><sup>2</sup>)(1 − <i>k</i><sup>2</sup>) + <i>k</i><sup>2</sup><i>y</i><sub>0</sub><sup>2</sup> = 2 − <i>k</i><sup>2</sup></div>
+    <div class="f"><span class="frac"><span>|<i>PA</i>|<sup>2</sup></span><span>|<i>PM</i>|<sup>2</sup></span></span> = <span class="frac"><span>(2<i>k</i> + <i>mx</i><sub>0</sub>)<sup>2</sup></span><span>4</span></span> · <span class="frac"><span>(1 + <i>k</i><sup>2</sup>)<sup>2</sup></span><span>(2<i>k</i><sup>2</sup> − 1)(2 − <i>k</i><sup>2</sup>)</span></span></div>
+  </section>
+
+  <section class="card">
+    <h2>（2）② 代数解（二）：代入 <i>k</i><sub>2</sub> = −1/<i>k</i><sub>1</sub></h2>
+    <div class="f"><i>k</i><sub>1</sub><i>k</i><sub>2</sub> = −1 ⇒ <i>k</i><sub>2</sub> = −<span class="frac"><span>1</span><span><i>k</i><sub>1</sub></span></span></div>
+    <p>把上式中的因式记作</p>
+    <div class="f"><i>h</i>(<i>k</i>) = <span class="frac"><span>1 + <i>k</i><sup>2</sup></span><span>√((2<i>k</i><sup>2</sup> − 1)(2 − <i>k</i><sup>2</sup>))</span></span></div>
+    <div class="f"><i>h</i>(−<span class="frac"><span>1</span><span><i>k</i></span></span>) = <span class="frac"><span>1 + <i>k</i><sup>−2</sup></span><span>√((2<i>k</i><sup>−2</sup> − 1)(2 − <i>k</i><sup>−2</sup>))</span></span> = <i>h</i>(<i>k</i>)</div>
+    <div class="note"><b>取值范围：</b>两条切线 ⇒ |<i>k</i>| &gt; 1/√2；又 <i>k</i><sub>1</sub><i>k</i><sub>2</sub> = −1 ⇒ |<i>k</i>| &lt; √2 ⇒ 2 − <i>k</i><sup>2</sup> &gt; 0，<i>h</i> 的分母恒正，约分合法。</div>
+    <p><i>h</i> 在 <i>k</i> → −1/<i>k</i> 下不变 ⇒ 两组因式成对相消：</p>
+    <div class="f"><i>R</i> = <span class="frac"><span>|<i>PA</i>|</span><span>|<i>PM</i>|</span></span> ÷ <span class="frac"><span>|<i>PB</i>|</span><span>|<i>PN</i>|</span></span> = <span class="frac"><span>|2<i>k</i><sub>1</sub> + <i>m</i><sub>1</sub><i>x</i><sub>0</sub>|</span><span>|2<i>k</i><sub>2</sub> + <i>m</i><sub>2</sub><i>x</i><sub>0</sub>|</span></span></div>
+    <p>又 <i>m</i> = <i>y</i><sub>0</sub> − <i>kx</i><sub>0</sub>，<i>x</i><sub>0</sub><sup>2</sup> + <i>y</i><sub>0</sub><sup>2</sup> = 1：</p>
+    <div class="f">2<i>k</i> + <i>mx</i><sub>0</sub> = <i>k</i>(2 − <i>x</i><sub>0</sub><sup>2</sup>) + <i>x</i><sub>0</sub><i>y</i><sub>0</sub> = <i>k</i>(1 + <i>y</i><sub>0</sub><sup>2</sup>) + <i>x</i><sub>0</sub><i>y</i><sub>0</sub></div>
+    <div class="f">⇒ (2<i>k</i><sub>1</sub> + <i>m</i><sub>1</sub><i>x</i><sub>0</sub>) + (2<i>k</i><sub>2</sub> + <i>m</i><sub>2</sub><i>x</i><sub>0</sub>) = (1 + <i>y</i><sub>0</sub><sup>2</sup>)(<i>k</i><sub>1</sub> + <i>k</i><sub>2</sub>) + 2<i>x</i><sub>0</sub><i>y</i><sub>0</sub> = 0</div>
+    <div class="f">∴ <i>R</i> = <span class="frac"><span>|<i>PA</i>|·|<i>PN</i>|</span><span>|<i>PB</i>|·|<i>PM</i>|</span></span> = 1，为定值</div>
+    <div class="tip"><b>题给提示的用法：</b><i>A</i>、<i>B</i> 都满足 <i>x</i><sub>0</sub><i>x</i>/2 − <i>y</i><sub>0</sub><i>y</i> = 1；把上面求出的 <i>A</i> 代入：<i>x</i><sub>0</sub><i>x</i><sub>A</sub>/2 − <i>y</i><sub>0</sub><i>y</i><sub>A</sub> = <i>m</i>/<i>m</i> = 1，与提示一致。本题用相切条件更直接，提示可作验算。</div>
+  </section>
+
+  <section class="card">
+    <h2>（2）② 备选：切点弦 + 投影</h2>
+    <p>提示中的切点弦两边乘 2，记 <i>L</i>: <i>x</i><sub>0</sub><i>x</i> − 2<i>y</i><sub>0</sub><i>y</i> = 2。切线过 <i>P</i> 且切于 <i>A</i> ⇒ <i>A</i> ∈ <i>L</i> ⇒ <i>A</i> = <i>l</i><sub>1</sub> ∩ <i>L</i>；<i>B</i> = <i>l</i><sub>2</sub> ∩ <i>L</i>。</p>
+    <p>设 <i>l</i> 的单位方向向量 <i>u</i>，记</p>
+    <div class="f"><i>r</i> = <i>x</i><sub>0</sub><i>u</i><sub><i>x</i></sub> − 2<i>y</i><sub>0</sub><i>u</i><sub><i>y</i></sub>，<i>s</i> = <i>x</i><sub>0</sub><i>u</i><sub><i>x</i></sub> + <i>y</i><sub>0</sub><i>u</i><sub><i>y</i></sub></div>
+    <p><i>P</i> + <i>tu</i> 代入 <i>L</i> ⇒ <i>tr</i> = 2 − <i>x</i><sub>0</sub><sup>2</sup> + 2<i>y</i><sub>0</sub><sup>2</sup> = 1 + 3<i>y</i><sub>0</sub><sup>2</sup> ⇒</p>
+    <div class="f">|<i>PA</i>| = <span class="frac"><span>1 + 3<i>y</i><sub>0</sub><sup>2</sup></span><span>|<i>r</i>|</span></span>，|<i>PM</i>| = 2|<i>s</i>| ⇒ <i>R</i> = <span class="frac"><span>|<i>r</i><sub>2</sub><i>s</i><sub>2</sub>|</span><span>|<i>r</i><sub>1</sub><i>s</i><sub>1</sub>|</span></span></div>
+    <p>取 <i>u</i> = (1, <i>k</i>)/√(1 + <i>k</i><sup>2</sup>)：</p>
+    <div class="f"><i>rs</i> = <span class="frac"><span>(<i>x</i><sub>0</sub> − 2<i>ky</i><sub>0</sub>)(<i>x</i><sub>0</sub> + <i>ky</i><sub>0</sub>)</span><span>1 + <i>k</i><sup>2</sup></span></span></div>
+    <div class="f">2<i>rs</i>(1 + <i>k</i><sup>2</sup>) − (1 − 3<i>y</i><sub>0</sub><sup>2</sup>)(1 + <i>k</i><sup>2</sup>)</div>
+    <div class="f">= −[(1 + <i>y</i><sub>0</sub><sup>2</sup>)<i>k</i><sup>2</sup> + 2<i>x</i><sub>0</sub><i>y</i><sub>0</sub><i>k</i> − (1 + <i>y</i><sub>0</sub><sup>2</sup>)] = 0</div>
+    <div class="f">∴ <i>rs</i> = <span class="frac"><span>1 − 3<i>y</i><sub>0</sub><sup>2</sup></span><span>2</span></span> ⇒ |<i>r</i><sub>1</sub><i>s</i><sub>1</sub>| = |<i>r</i><sub>2</sub><i>s</i><sub>2</sub>| ⇒ <i>R</i> = 1</div>
+    <div class="note"><b>为什么更短：</b>不求 <i>A</i>、<i>B</i> 坐标，也不做 <i>h</i>(<i>k</i>) 的不变性论证。<i>rs</i> 恰是 ① 的二次方程改写后的常数。不想用投影的话，直接看下一节的斜率 + 位似解法。</div>
+  </section>
+
+  <section class="card">
+    <h2>（2）② 几何解法：准圆、直径、位似（推荐）</h2>
+    <p>题给的圆不是随手取的：它正是双曲线的准圆。</p>
+    <div class="f"><i>a</i><sup>2</sup> = 2，<i>b</i><sup>2</sup> = 1 ⇒ <i>a</i><sup>2</sup> − <i>b</i><sup>2</sup> = 1 = <i>r</i><sub>准</sub><sup>2</sup></div>
+    <p>准圆（<i>a</i> &gt; <i>b</i> 时存在）是「两条互相垂直的切线的交点」的轨迹 ⇒</p>
+    <div class="f"><i>P</i> ∈ 准圆 ⇒ <i>l</i><sub>1</sub> ⊥ <i>l</i><sub>2</sub>（① 的几何本质，不是算出来的巧合）</div>
+    <div class="f"><i>PM</i> ⊂ <i>l</i><sub>1</sub>，<i>PN</i> ⊂ <i>l</i><sub>2</sub> ⇒ ∠<i>MPN</i> = 90° ⇒ <i>MN</i> 是圆 <i>O</i> 的直径，<i>O</i> ∈ <i>MN</i></div>
+    <p>整题只剩一条待证：<i>AB</i> ∥ <i>MN</i>。承认它 ⇒</p>
+    <div class="f"><i>AB</i> ∥ <i>MN</i> ⇒ <span class="frac"><span><i>PA</i></span><span><i>PM</i></span></span> = <span class="frac"><span><i>PB</i></span><span><i>PN</i></span></span> ⇒ <i>PA</i>·<i>PN</i> = <i>PB</i>·<i>PM</i> ⇒ <i>R</i> = 1</div>
+    <figure>
+      <svg viewBox="0 0 420 300" width="380" height="272" role="img" aria-label="两切线垂直、MN 为直径、AB 平行 MN">
+        <circle cx="210" cy="150" r="90" fill="none" stroke="#cfc8b6" stroke-width="1.6"/>
+        <line x1="120" y1="150" x2="300" y2="150" stroke="#9aa3ad" stroke-width="1.4"/>
+        <line x1="210" y1="60" x2="12" y2="258" stroke="#4067c4" stroke-width="1.4"/>
+        <line x1="210" y1="60" x2="408" y2="258" stroke="#4067c4" stroke-width="1.4"/>
+        <line x1="12" y1="258" x2="408" y2="258" stroke="#b4453c" stroke-width="1.6"/>
+        <circle cx="210" cy="60" r="3.2" fill="#22262b"/>
+        <circle cx="120" cy="150" r="3.2" fill="#22262b"/>
+        <circle cx="300" cy="150" r="3.2" fill="#22262b"/>
+        <circle cx="12" cy="258" r="3.2" fill="#22262b"/>
+        <circle cx="408" cy="258" r="3.2" fill="#22262b"/>
+        <circle cx="210" cy="150" r="2.4" fill="#5c6570"/>
+        <text x="210" y="42" text-anchor="middle" font-size="15" fill="#22262b">P</text>
+        <text x="106" y="146" text-anchor="end" font-size="15" fill="#22262b">M</text>
+        <text x="314" y="146" text-anchor="start" font-size="15" fill="#22262b">N</text>
+        <text x="14" y="282" text-anchor="start" font-size="15" fill="#22262b">A</text>
+        <text x="406" y="282" text-anchor="end" font-size="15" fill="#22262b">B</text>
+        <text x="218" y="170" text-anchor="start" font-size="14" fill="#5c6570">O</text>
+      </svg>
+      <figcaption>两切线在 <i>P</i> 处垂直 ⇒ <i>MN</i> 为直径；<i>AB</i> ∥ <i>MN</i> ⇒ △<i>PAB</i> ∽ △<i>PMN</i>（示意，未按实际比例）</figcaption>
+    </figure>
+    <p><b>证 <i>AB</i> ∥ <i>MN</i>：</b>比斜率。</p>
+    <ol class="steps">
+      <li><b><i>AB</i> 的斜率：</b>切点弦 <i>x</i><sub>0</sub><i>x</i>/2 − <i>y</i><sub>0</sub><i>y</i> = 1 ⇒ <i>k</i><sub><i>AB</i></sub> = <span class="frac"><span><i>x</i><sub>0</sub></span><span>2<i>y</i><sub>0</sub></span></span>（<i>y</i><sub>0</sub> = 0 时 <i>AB</i>: <i>x</i> = <span class="frac"><span>2</span><span><i>x</i><sub>0</sub></span></span>、<i>MN</i>: <i>x</i> = 0，同为竖直线）。</li>
+      <li><b><i>MN</i> 的斜率 = <i>OM</i> 的斜率：</b>|<i>OP</i>| = |<i>OM</i>| = 1 ⇒ <i>M</i> 是 <i>P</i> 关于 <i>PM</i> 中垂线的对称点；该中垂线过 <i>O</i> 且 ⊥ <i>l</i><sub>1</sub>，方向 (−<i>k</i>, 1)。</li>
+      <li><b>对称点坐标：</b>沿单位方向 <i>e</i> = <span class="frac"><span>(−<i>k</i>, 1)</span><span>√(1+<i>k</i><sup>2</sup>)</span></span> 作对称，<i>M</i> = 2(<i>P</i>·<i>e</i>)<i>e</i> − <i>P</i>：</li>
+    </ol>
+    <div class="f"><i>M</i>(<span class="frac"><span><i>x</i><sub>0</sub>(<i>k</i><sup>2</sup>−1) − 2<i>ky</i><sub>0</sub></span><span>1+<i>k</i><sup>2</sup></span></span>, <span class="frac"><span><i>y</i><sub>0</sub>(1−<i>k</i><sup>2</sup>) − 2<i>kx</i><sub>0</sub></span><span>1+<i>k</i><sup>2</sup></span></span>) ⇒ <i>k</i><sub><i>MN</i></sub> = <span class="frac"><span>2<i>kx</i><sub>0</sub> − <i>y</i><sub>0</sub>(1−<i>k</i><sup>2</sup>)</span><span><i>x</i><sub>0</sub>(1−<i>k</i><sup>2</sup>) + 2<i>ky</i><sub>0</sub></span></span></div>
+    <div class="f"><i>k</i><sub><i>MN</i></sub> = <i>k</i><sub><i>AB</i></sub> ⇔ 2<i>y</i><sub>0</sub>[2<i>kx</i><sub>0</sub> − <i>y</i><sub>0</sub>(1−<i>k</i><sup>2</sup>)] = <i>x</i><sub>0</sub>[<i>x</i><sub>0</sub>(1−<i>k</i><sup>2</sup>) + 2<i>ky</i><sub>0</sub>]</div>
+    <div class="f">⇔ (1+<i>y</i><sub>0</sub><sup>2</sup>)(<i>k</i><sup>2</sup>−1) + 2<i>x</i><sub>0</sub><i>y</i><sub>0</sub><i>k</i> = 0（正是 ①）</div>
+    <div class="f">∴ <i>k</i><sub><i>MN</i></sub> = <i>k</i><sub><i>AB</i></sub> ⇒ <i>AB</i> ∥ <i>MN</i> ⇒ <span class="frac"><span><i>PA</i></span><span><i>PM</i></span></span> = <span class="frac"><span><i>PB</i></span><span><i>PN</i></span></span> ⇒ <i>R</i> = 1</div>
+    <div class="note"><b>这条链只有三步：</b>①（斜率积）+ <i>MN</i> 是直径 + 斜率相等；最后一步是平行线截割（位似），全程不到半页。</div>
+  </section>
+
+  <section class="card">
+    <h2>易错点</h2>
+    <ol class="mist">
+      <li>不验证斜率存在：|<i>x</i><sub>0</sub>| ≤ 1 &lt; √2 ⇒ 切线不竖直，设 <i>y</i> = <i>kx</i> + <i>m</i> 才合法。</li>
+      <li><i>m</i><sup>2</sup> = 2<i>k</i><sup>2</sup> − 1 需 |<i>k</i>| &gt; 1/√2；|<i>k</i>| = 1/√2 时 <i>m</i> = 0，是渐近线，此时只有一条切线，与「两条切线」矛盾。</li>
+      <li>把 |<i>PM</i>| 当成直径 2：直线过圆上一点 <i>P</i>，另一交点距离是 2|<i>x</i><sub>0</sub> + <i>ky</i><sub>0</sub>|/√(1 + <i>k</i><sup>2</sup>)，随 <i>k</i> 变化。</li>
+      <li>相除时漏掉 (<i>x</i><sub>0</sub> + <i>ky</i><sub>0</sub>)<sup>2</sup> = 2 − <i>k</i><sup>2</sup>，导致 <i>h</i>(<i>k</i>) 无法显式约去。</li>
+    </ol>
+    <div class="mem"><b>一句话记忆：</b>斜率积靠「相切 + 过点」联立，定值靠 <i>k</i><sub>2</sub> = −1/<i>k</i><sub>1</sub> 代入后因式成对相消。</div>
+  </section>
+
+  <footer>个人学习笔记 · 纯静态页面 · 离线可读</footer>
+</div>
+<script>
+(function(){
+  var nav=document.querySelector('.toc'),n=0;if(!nav)return;
+  document.querySelectorAll('.card').forEach(function(c){
+    var h=c.querySelector('h2');if(!h)return;
+    var id='s'+(++n);c.id=id;
+    var a=document.createElement('a');
+    a.href='#'+id;a.textContent=h.textContent;
+    nav.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>
