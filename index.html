@@ -5,171 +5,115 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>高中知识库 · 首页</title>
 <style>
-  :root{
-    --ink:#1f2933;
-    --sub:#5b6675;
-    --line:#e2e8f0;
-    --blue:#2f6fed;
-    --blue-soft:#eaf1ff;
-    --green:#0f9d58;
-    --green-soft:#e8f7ef;
-    --purple:#7a52cc;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;
-    background:#eef1f6;
-    color:var(--ink);
-    font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
-    line-height:1.75;
-    font-size:16px;
-  }
-  .wrap{max-width:1040px;margin:0 auto;padding:26px 18px 70px;}
+:root{
+  --ink:#22262b;
+  --sub:#5c6570;
+  --line:#e3e0d8;
+  --bg:#fbfaf6;
+  --fbg:#f7f4ea;
+  --acc:#4067c4;
+  --soft:#eaf0fb;
+  --math:#4067c4;
+  --math-soft:#eaf0fb;
+  --chem:#2f7d5e;
+  --chem-soft:#e9f4ee;
+  --chinese:#a8452f;
+  --chinese-soft:#f6eae6;
+  --bio:#0f7a78;
+  --bio-soft:#e4f2f1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline}
+sup{top:-.42em}
+sub{bottom:-.2em}
+html{scroll-behavior:smooth}
+a{color:var(--acc)}
+.w{max-width:780px;margin:0 auto;padding:22px 20px 56px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--acc);padding-bottom:8px}
+.bar h1{margin:0;font-size:22px;flex:1;line-height:1.45;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;font-weight:700}
+.tag{font-size:12px;background:var(--soft);color:var(--acc);border-radius:99px;padding:1px 10px;font-family:system-ui,sans-serif}
+.sub{color:var(--sub);font-size:13.5px;margin:8px 0 0}
 
-  /* 顶部标题（与笔记页同风格的渐变 hero） */
-  header.hero{
-    background:linear-gradient(135deg,#2f6fed 0%,#5b8def 55%,#7a52cc 100%);
-    color:#fff;
-    border-radius:18px;
-    padding:30px;
-    box-shadow:0 10px 26px rgba(47,111,237,.28);
-    position:relative;
-    overflow:hidden;
-  }
-  header.hero::after{
-    content:"";
-    position:absolute;right:-40px;top:-40px;width:180px;height:180px;
-    background:rgba(255,255,255,.12);border-radius:50%;
-  }
-  header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:1px;}
-  header.hero p{margin:0;opacity:.92;font-size:14px;}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
+.filter button{font:inherit;font-size:13px;cursor:pointer;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 12px;transition:color .15s ease,border-color .15s ease,background .15s ease}
+.filter button:hover{color:var(--acc);border-color:var(--acc)}
+.filter button.active{background:var(--acc);border-color:var(--acc);color:#fff}
 
-  /* 笔记卡片网格 */
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
-    gap:16px;
-    margin-top:22px;
-  }
-  a.note{
-    display:block;
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:18px 20px;
-    text-decoration:none;
-    color:inherit;
-    box-shadow:0 3px 10px rgba(31,41,51,.06);
-    transition:transform .15s ease, box-shadow .15s ease;
-    border-top:4px solid var(--blue);
-  }
-  a.note:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(47,111,237,.16);}
-  a.note.green{border-top-color:var(--green);}
-  a.note.purple{border-top-color:var(--purple);}
-  a.note h2{margin:0 0 6px;font-size:18px;color:var(--blue);}
-  a.note.green h2{color:var(--green);}
-  a.note.purple h2{color:var(--purple);}
-  a.note p{margin:0;font-size:14px;color:var(--sub);}
-  a.note .tag{
-    display:inline-block;margin-top:10px;font-size:12.5px;
-    background:var(--blue-soft);color:var(--blue);
-    border-radius:99px;padding:1px 10px;
-  }
-  a.note.green .tag{background:var(--green-soft);color:var(--green);}
-  a.note.purple .tag{background:#f1ecff;color:var(--purple);}
+.sec{margin-top:24px}
+.sec[hidden]{display:none}
+.sec-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.sec-head h2{margin:0;font-size:17.5px;color:var(--acc);font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;font-weight:700}
+.sec-count{font-size:12.5px;color:var(--sub);background:var(--soft);border-radius:99px;padding:0 9px;font-family:system-ui,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:12px}
+a.note{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:15px 17px;text-decoration:none;color:inherit;transition:border-color .15s ease,background .15s ease}
+a.note:hover{border-color:var(--acc);background:#fcfbf8}
+a.note h2{margin:0 0 6px;font-size:17px;line-height:1.45;color:var(--acc);font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;font-weight:700}
+a.note p{margin:0;font-size:14px;color:var(--sub);line-height:1.75}
+a.note .tag{display:inline-block;margin-top:10px;font-size:12px;background:var(--soft);color:var(--acc);border-radius:99px;padding:1px 10px;font-family:system-ui,sans-serif}
+a.note.chem{--acc:var(--chem);--soft:var(--chem-soft)}
+a.note.chinese{--acc:var(--chinese);--soft:var(--chinese-soft)}
+a.note.bio{--acc:var(--bio);--soft:var(--bio-soft)}
 
-  /* 类型筛选条 */
-  .filter{
-    display:flex;
-    gap:8px;
-    margin-top:20px;
-    flex-wrap:wrap;
-  }
-  .filter button{
-    font:inherit;
-    font-size:14px;
-    cursor:pointer;
-    background:#fff;
-    color:var(--sub);
-    border:1px solid var(--line);
-    border-radius:99px;
-    padding:4px 16px;
-    transition:background .15s ease, color .15s ease, border-color .15s ease;
-  }
-  .filter button:hover{border-color:var(--blue);color:var(--blue);}
-  .filter button.active{background:var(--blue);border-color:var(--blue);color:#fff;}
-
-  /* 笔记 / 题解 双板块 */
-  .sec{margin-top:26px;}
-  .sec[hidden]{display:none;}
-  .sec-head{
-    display:flex;
-    align-items:baseline;
-    gap:10px;
-    padding-bottom:8px;
-    border-bottom:2px solid var(--line);
-  }
-  .sec-head h2{margin:0;font-size:20px;letter-spacing:.5px;}
-  .sec-count{
-    font-size:13px;
-    color:var(--sub);
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:99px;
-    padding:0 10px;
-  }
-  .sec .grid{margin-top:16px;}
-
-  footer{margin-top:34px;color:var(--sub);font-size:13px;text-align:center;}
-  @media print{
-    .filter{display:none;}
-    .sec[hidden]{display:block;}
-  }
+footer{margin-top:30px;text-align:center;font-size:12.5px;color:#9a9587}
+@media(max-width:640px){
+  body{font-size:16px}
+  .w{padding:16px 14px 48px}
+  .grid{grid-template-columns:1fr}
+}
+@media print{
+  @page{margin:18mm}
+  body{background:#fff;font-size:11.5pt}
+  .w{max-width:none;padding:0}
+  .filter{display:none}
+  .sec[hidden]{display:block}
+  a.note{break-inside:avoid;border-color:#ddd}
+  footer{display:none}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="w">
 
-  <header class="hero">
+  <div class="bar">
     <h1>高中知识库</h1>
-    <p>笔记与题解 · 远程阅读入口 · 新增内容须登记到本页</p>
-  </header>
+    <span class="tag">笔记 · 题解</span>
+  </div>
+  <p class="sub">个人学习笔记 · 远程阅读入口 · 新增内容须登记到本页</p>
 
-  <!-- 类型筛选：全部 / 笔记 / 题解（无 JS 时全部显示） -->
   <nav class="filter" aria-label="内容类型筛选">
     <button type="button" class="active" data-filter="all">全部</button>
     <button type="button" data-filter="note">笔记</button>
     <button type="button" data-filter="solution">题解</button>
   </nav>
 
-  <!-- 笔记索引：新增笔记时在此添加一张卡片 -->
   <section class="sec" data-type="note">
     <div class="sec-head">
       <h2>笔记</h2>
       <span class="sec-count">5 篇</span>
     </div>
     <div class="grid">
-      <a class="note green" href="./化学工艺流程笔记.html">
+      <a class="note chem" href="./化学工艺流程笔记.html">
         <h2>化学工艺流程笔记</h2>
         <p>化工工艺流程专题：原料预处理、反应条件控制、分离提纯与尾气处理的答题框架。</p>
         <span class="tag">化学</span>
       </a>
-      <a class="note green" href="./化工流程题一图通笔记.html">
+      <a class="note chem" href="./化工流程题一图通笔记.html">
         <h2>化工流程题 · 一图通笔记</h2>
         <p>化工流程题速解套路：读图三条线、预处理与浸出率曲线、调 pH 除杂、四步配平、分离提纯与计算。</p>
         <span class="tag">化学</span>
       </a>
       <a class="note" href="./直线的参数方程-2026-12-19.html">
         <h2>直线的参数方程 · 直观理解</h2>
-        <p>从“走”的想法理解直线参数方程：t 的几何意义、标准参数方程与韦达定理配合。</p>
+        <p>从“走”的想法理解直线参数方程：<i>t</i> 的几何意义、标准参数方程与韦达定理配合。</p>
         <span class="tag">数学</span>
       </a>
-      <a class="note purple" href="./思辨性训练笔记-系统版.html">
+      <a class="note chinese" href="./思辨性训练笔记-系统版.html">
         <h2>议论文思辨性训练 · 系统版</h2>
         <p>思辨性写作系统笔记：概念辨析、论证结构、常见逻辑谬误与评分量规。</p>
         <span class="tag">语文</span>
       </a>
-      <a class="note" href="./高中生物知识点·2026版·人教版.html">
+      <a class="note bio" href="./高中生物知识点·2026版·人教版.html">
         <h2>高中生物全册知识点 · 2026版</h2>
         <p>人教版生物全册知识点梳理：必修到选择性必修的系统化记忆清单。</p>
         <span class="tag">生物</span>
@@ -177,16 +121,15 @@
     </div>
   </section>
 
-  <!-- 题解索引：新增题解时在此添加一张卡片 -->
   <section class="sec" data-type="solution">
     <div class="sec-head">
       <h2>题解</h2>
       <span class="sec-count">4 篇</span>
     </div>
     <div class="grid">
-      <a class="note green" href="./SnS沉淀-pX-pH图像-2026-12-05.html">
+      <a class="note chem" href="./SnS沉淀-pX-pH图像-2026-12-05.html">
         <h2>SnS 沉淀体系的 pX–pH 图像</h2>
-        <p>选择题精讲：把 pX、pH 写成线性函数，读图算 K<sub>sp</sub>，再逐项判断。</p>
+        <p>选择题精讲：把 pX、pH 写成线性函数，读图算 <i>K</i><sub>sp</sub>，再逐项判断。</p>
         <span class="tag">化学</span>
       </a>
       <a class="note" href="./导数综合-2026-12-05.html">
@@ -201,13 +144,13 @@
       </a>
       <a class="note" href="./双曲线切点弦-2026-12-05.html">
         <h2>双曲线切点弦与定值 · 第 18 题</h2>
-        <p>双曲线切点弦与定值：离心率定 a、b，相切条件联立，含代数与几何（准圆）两种解法。</p>
+        <p>双曲线切点弦与定值：离心率定 <i>a</i>、<i>b</i>，相切条件联立，含代数与几何（准圆）两种解法。</p>
         <span class="tag">数学</span>
       </a>
     </div>
   </section>
 
-  <footer>纯静态页面 · 内容与源码一致 · 由 GitHub Pages 托管</footer>
+  <footer>个人学习笔记 · 纯静态页面 · 内容与源码一致 · 由 GitHub Pages 托管</footer>
 
 </div>
 <script>
